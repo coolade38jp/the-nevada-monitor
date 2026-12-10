@@ -2264,6 +2264,22 @@
 (function(){
   var pages = {};
   document.querySelectorAll('.page').forEach(function(p){ pages[p.id.replace('page-','')] = p; });
+  var SLUGS = {finder:'who-represents-me', nlv:'north-las-vegas', region:'county-and-schools', state:'state-government', people:'report-cards', promises:'promise-tracker', meetings:'meetings-and-decisions', money:'campaign-money', spending:'your-tax-money', budget:'budget-explorer', laws:'laws-and-decisions', investigations:'investigations', elections:'2026-elections', voting:'voting-and-ballot', neighborhoods:'neighborhoods', issues:'issues', session:'2027-legislature', whatsnext:'whats-next', glossary:'glossary-and-sources', archive:'archive'};
+  var BYSLUG = {};
+  Object.keys(SLUGS).forEach(function(k){ BYSLUG[SLUGS[k]] = k; });
+  var PATHOK = ['coolade38jp.github.io','localhost','127.0.0.1','nevadamonitor.com','www.nevadamonitor.com'].indexOf(location.hostname) !== -1;
+  var BASE = '/';
+  var PATHVIEW = null;
+  if(PATHOK){
+    var segs = location.pathname.split('/').filter(function(s){ return s.length > 0; });
+    var rest = segs;
+    if(segs.length && segs[0] === 'the-nevada-monitor'){ BASE = '/the-nevada-monitor/'; rest = segs.slice(1); }
+    if(rest.length && BYSLUG[rest[0]]) PATHVIEW = BYSLUG[rest[0]];
+    document.querySelectorAll('img').forEach(function(img){
+      var s = img.getAttribute('src');
+      if(s && s.indexOf('http') !== 0 && s.charAt(0) !== '/' && s.indexOf('data:') !== 0){ img.src = img.src; }
+    });
+  }
   var btns = document.querySelectorAll('.cat-item[data-page], .tool-link[data-page]');
   var CATMAP = {home:'politics', people:'politics', promises:'politics', investigations:'politics', nlv:'government', region:'government', state:'government', meetings:'government', laws:'government', session:'government', elections:'elections', voting:'elections', finder:'elections', issues:'policy', neighborhoods:'policy', whatsnext:'policy', money:'publicmoney', spending:'publicmoney', budget:'publicmoney', glossary:'ournevada', archive:'ournevada'};
   var catBtns = document.querySelectorAll('.cat-btn');
@@ -2294,12 +2310,13 @@
     syncCats(name);
     if(window.__closeMenus) window.__closeMenus();
     window.scrollTo(0,0);
-    if(push){ try{ history.replaceState(null,'','#'+name); }catch(e){} }
+    if(push){ try{ if(PATHOK){ history.replaceState(null,'', BASE + (SLUGS[name] ? SLUGS[name] + '/' : '')); } else { history.replaceState(null,'','#'+name); } }catch(e){} }
   }
   window.__showPage = show;
   btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-page'), true); }); });
   var start = (location.hash||'').replace('#','');
   if(start && pages[start]) show(start, false);
+  else if(PATHOK && PATHVIEW && pages[PATHVIEW]) show(PATHVIEW, false);
 
   // People filter and name search: a row shows only when it matches both
   var fbtns = document.querySelectorAll('#peopleFilters button');

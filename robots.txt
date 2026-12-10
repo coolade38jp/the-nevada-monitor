@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coolade38jp.github.io/the-nevada-monitor/sitemap.xml

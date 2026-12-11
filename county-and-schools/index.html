@@ -269,6 +269,7 @@
   .sr-chev{flex:none;width:18px;height:18px;color:var(--ink2);margin-top:4px}
   .sr-chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
   .sr-nomatch{padding:14px;color:var(--ink2);font-size:.94rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+  .sr-close,.sr-chiprow,.sr-count-short{display:none}
   @media (max-width:700px){
     .sr-body{flex-direction:column}
     .sr-filtertoggle{display:block;width:100%;text-align:left;background:var(--nevada-navy);color:#fff;border:none;font:inherit;font-weight:800;font-size:.95rem;padding:11px 16px;cursor:pointer;min-height:2.75rem;flex:none}
@@ -277,6 +278,39 @@
     .sr-head{padding:12px 14px 9px}
     .sr-list{padding:10px}
     .sr-status{max-width:52%}
+  }
+  @media (max-width:700px){
+    .sr-card{flex:none}
+    body.sr-open{overflow:hidden}
+    body.sr-open .searchbar{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;padding:0}
+    body.sr-open .searchbar .wrap{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+    body.sr-open .results.open{position:static;flex:1 1 auto;min-height:0;max-height:none;width:100%;margin-top:10px}
+    .sr-head{flex-wrap:nowrap;padding:11px 12px 9px}
+    .sr-head>div:first-child{flex:1 1 auto;min-width:0}
+    .sr-title{font-size:1.02rem}
+    .sr-count-full{display:none}
+    .sr-count-short{display:inline}
+    .sr-sort{margin:0}
+    .sr-sort>span{display:none}
+    .sr-sortsel{min-height:2.75rem;padding:5px 7px}
+    .sr-close{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:2.75rem;min-height:2.75rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--charcoal);font:inherit;font-weight:800;font-size:.85rem;padding:6px 12px;cursor:pointer}
+    .sr-close-solo{align-self:flex-end;margin:0 12px 12px}
+    .sr-chiprow{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);flex:none;background:var(--surface);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .sr-chiprow::-webkit-scrollbar{display:none}
+    .sr-fchip{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--charcoal);border-radius:999px;padding:7px 12px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:2.75rem;white-space:nowrap}
+    .sr-fchip .sr-dot{width:9px;height:9px;border-radius:50%;flex:none}
+    .sr-fchip .sr-c{font-size:.8rem;font-weight:700;opacity:.75}
+    .sr-side>.sr-group:first-child{display:none}
+    .sr-filtertoggle.sr-nostatus{display:none}
+    .sr-card{flex-wrap:wrap;align-items:center;gap:5px 8px;padding:10px 12px}
+    .sr-ic,.sr-chev{display:none}
+    .sr-main,.sr-toprow{display:contents}
+    .sr-pill{order:1;margin-top:0}
+    .sr-title2{order:2;flex:1 1 100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .sr-status{order:3;margin:0;max-width:100%;white-space:normal}
+    .sr-desc{order:4;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sr-list{padding:10px}
+    .section-heading{flex-wrap:wrap}
   }
   .flash{outline:3px solid var(--gold);outline-offset:2px}
   .goto{border:1px solid var(--nevada-navy);background:var(--surface);color:var(--nevada-navy);font:inherit;font-weight:700;font-size:.88rem;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:2.75rem}
@@ -1056,7 +1090,7 @@
 
   <div class="wrap mast-sub"><p><span data-en>An independent, nonpartisan, plain-English accountability report on Nevada government: what officials promised, what they actually did, who funded them, where your tax money went, and whether any of it worked. North Las Vegas first, then Clark County, Nevada, and federal actions affecting Southern Nevada. Use the six sections above, Politics through Our Nevada, or search the full report below.</span><span data-es>Un informe independiente y no partidista, en lenguaje claro, sobre la rendición de cuentas del gobierno de Nevada: qué prometieron los funcionarios, qué hicieron en realidad, quién los financió, a dónde fue el dinero de sus impuestos y si algo de eso funcionó. Primero North Las Vegas, luego el Condado de Clark, Nevada y las acciones federales que afectan el sur de Nevada. Use las seis secciones de arriba, de Política a Nuestra Nevada, o busque en el informe completo aquí abajo.</span></p></div>
 
-  <div class="section-heading"><h2><span data-en>Latest Reporting</span><span data-es>Cobertura reciente</span></h2><span class="section-rule"></span><button class="viewall" type="button" data-goto="whatsnext"><span data-en>What&rsquo;s Next &rarr;</span><span data-es>Qué sigue &rarr;</span></button></div>
+  <div class="section-heading"><h2><span data-en>Latest Reporting</span><span data-es>Cobertura reciente</span></h2><span class="section-rule"></span><button class="viewall" type="button" data-goto="whatsnext"><span data-en>2027 Legislature &rarr;</span><span data-es>Legislatura de 2027 &rarr;</span></button></div>
   <div class="article-grid">
     <article class="article-card"><img src="../assets/nevada-flag-card.webp" alt="Conceptual editorial illustration of the Nevada state flag" data-alt-en="Conceptual editorial illustration of the Nevada state flag" data-alt-es="Ilustración editorial conceptual de la bandera estatal de Nevada" loading="lazy" /><div><span class="cat"><span data-en>Politics</span><span data-es>Política</span></span><h3><span data-en>North Las Vegas has a new mayor</span><span data-es>North Las Vegas tiene una nueva alcaldesa</span></h3><p><span data-en>Daniele Monroe-Moreno won the certified count 58.54% to 41.46% and took office December 2. Her 30-day audit promise closes January 1, 2027.</span><span data-es>Daniele Monroe-Moreno ganó el conteo certificado 58.54% a 41.46% y asumió el cargo el 2 de diciembre. Su promesa de una auditoría en 30 días vence el 1 de enero de 2027.</span></p><button class="read-more" type="button" aria-label="Read more: North Las Vegas has a new mayor" data-al-en="Read more: North Las Vegas has a new mayor" data-al-es="Leer más: North Las Vegas tiene una nueva alcaldesa" data-goto="people"><span data-en>Read More &rarr;</span><span data-es>Leer más &rarr;</span></button></div></article>
     <article class="article-card"><img src="../assets/public-meeting-card.webp" alt="Conceptual editorial illustration of a public government meeting" data-alt-en="Conceptual editorial illustration of a public government meeting" data-alt-es="Ilustración editorial conceptual de una reunión pública de gobierno" loading="lazy" /><div><span class="cat"><span data-en>Government</span><span data-es>Gobierno</span></span><h3><span data-en>What local boards already decided</span><span data-es>Lo que las juntas locales ya decidieron</span></h3><p><span data-en>NLV Council, County Commission, and CCSD decisions, meeting places, and how to comment, in one place.</span><span data-es>Decisiones del Concejo de NLV, la Comisión del Condado y CCSD, lugares de reunión y cómo hacer comentarios, todo en un solo lugar.</span></p><button class="read-more" type="button" aria-label="Read more: What local boards already decided" data-al-en="Read more: What local boards already decided" data-al-es="Leer más: Lo que las juntas locales ya decidieron" data-goto="meetings"><span data-en>Read More &rarr;</span><span data-es>Leer más &rarr;</span></button></div></article>
@@ -2838,7 +2872,7 @@
   var input = document.getElementById('siteSearch');
   var box = document.getElementById('siteResults');
   if(!input || !box) return;
-  function close(){ box.classList.remove('open'); box.innerHTML=''; }
+  function close(){ box.classList.remove('open'); box.innerHTML=''; if(document.body.classList.contains('sr-open')){ document.body.classList.remove('sr-open'); window.scrollTo(0, srSavedScroll); } }
   function go(entry){
     close(); input.value='';
     if(window.__showPage) window.__showPage(entry.page, true);
@@ -2860,10 +2894,10 @@
   // The only text written here is the panel's own UI labels (SR_STR); every
   // title, description and status on a card comes from the entry itself.
   var SR_STR = {
-    en:{ title:'Search Results for ', results:'results', foundIn:'Found in', sortBy:'Sort by:', rel:'Most Relevant', az:'Title A to Z', filter:'Filter Results', all:'All Results', status:'Status', none:'No results match the selected filters.',
+    en:{ title:'Search Results for ', results:'results', foundIn:'Found in', sortBy:'Sort by:', rel:'Most Relevant', az:'Title A to Z', filter:'Filter Results', all:'All Results', status:'Status', more:'More filters', close:'Close', none:'No results match the selected filters.',
       types:{official:'Official', promise:'Promise', investigation:'Investigation', news:'News / Report', policy:'Policy / Decision'},
       found:{promise:'promises', investigation:'investigations', official:'officials', policy:'policy and decisions', news:'news and reports'} },
-    es:{ title:'Resultados de la búsqueda para ', results:'resultados', foundIn:'Encontrados en', sortBy:'Ordenar por:', rel:'Más relevantes', az:'Título de la A a la Z', filter:'Filtrar resultados', all:'Todos los resultados', status:'Estado', none:'Ningún resultado coincide con los filtros seleccionados.',
+    es:{ title:'Resultados de la búsqueda para ', results:'resultados', foundIn:'Encontrados en', sortBy:'Ordenar por:', rel:'Más relevantes', az:'Título de la A a la Z', filter:'Filtrar resultados', all:'Todos los resultados', status:'Estado', more:'Más filtros', close:'Cerrar', none:'Ningún resultado coincide con los filtros seleccionados.',
       types:{official:'Oficial', promise:'Promesa', investigation:'Investigación', news:'Noticias / Informe', policy:'Política / Decisión'},
       found:{promise:'promesas', investigation:'investigaciones', official:'funcionarios', policy:'política y decisiones', news:'noticias e informes'} }
   };
@@ -2880,6 +2914,7 @@
   var SR_FILTER_ORDER = ['promise','investigation','official','news','policy'];
   var curHits = [], typeSel = {}, statusSel = {}, sortMode = 'rel';
   var srListEl = null, srAllBox = null, srTypeBoxes = {}, srStatusBoxes = {};
+  var srSavedScroll = 0, srChipList = [];
   function srS(){ return SR_STR[curLang] || SR_STR.en; }
   function srCountLine(){
     var S = srS(), present = {};
@@ -2910,6 +2945,17 @@
     b.addEventListener('click', function(){ go(e); });
     return b;
   }
+  function srSyncChips(){
+    var hasT = Object.keys(typeSel).length > 0;
+    srChipList.forEach(function(c){
+      var active = (c.type === 'all') ? !hasT : !!typeSel[c.type];
+      var col = (c.type === 'all') ? '#0B2D5B' : SR_COLORS[c.type];
+      var tc = (c.type === 'all') ? '#ffffff' : SR_TEXTCOLORS[c.type];
+      c.el.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if(active){ c.el.style.background = col; c.el.style.borderColor = col; c.el.style.color = tc; }
+      else { c.el.style.background = ''; c.el.style.borderColor = ''; c.el.style.color = ''; }
+    });
+  }
   function srRenderList(){
     if(!srListEl) return;
     srListEl.innerHTML = '';
@@ -2923,9 +2969,11 @@
     if(!list.length){
       var d = document.createElement('div'); d.className = 'sr-nomatch'; d.textContent = srS().none;
       srListEl.appendChild(d);
+      srSyncChips();
       return;
     }
     list.forEach(function(h){ srListEl.appendChild(srCard(h.e)); });
+    srSyncChips();
   }
   function srCheckRow(name, count, accent, checked, onchg){
     var lab = document.createElement('label'); lab.className = 'sr-check';
@@ -2946,7 +2994,10 @@
     var ht = document.createElement('div');
     var ttl = document.createElement('div'); ttl.className = 'sr-title';
     ttl.textContent = S.title + '\u201C' + input.value.trim() + '\u201D';
-    var cnt = document.createElement('div'); cnt.className = 'sr-count'; cnt.textContent = srCountLine();
+    var cnt = document.createElement('div'); cnt.className = 'sr-count'; cnt.setAttribute('aria-label', srCountLine());
+    var cntFull = document.createElement('span'); cntFull.className = 'sr-count-full'; cntFull.setAttribute('aria-hidden', 'true'); cntFull.textContent = srCountLine();
+    var cntShort = document.createElement('span'); cntShort.className = 'sr-count-short'; cntShort.setAttribute('aria-hidden', 'true'); cntShort.textContent = curHits.length + ' ' + S.results;
+    cnt.appendChild(cntFull); cnt.appendChild(cntShort);
     ht.appendChild(ttl); ht.appendChild(cnt);
     var sortWrap = document.createElement('label'); sortWrap.className = 'sr-sort';
     var sortLab = document.createElement('span'); sortLab.textContent = S.sortBy;
@@ -2957,13 +3008,38 @@
     sel.addEventListener('change', function(){ sortMode = sel.value; srRenderList(); });
     sortWrap.appendChild(sortLab); sortWrap.appendChild(sel);
     head.appendChild(ht); head.appendChild(sortWrap);
+    var closeBtn = document.createElement('button'); closeBtn.type = 'button'; closeBtn.className = 'sr-close'; closeBtn.textContent = S.close; closeBtn.setAttribute('aria-label', S.close);
+    closeBtn.addEventListener('click', function(){ close(); });
+    head.appendChild(closeBtn);
     box.appendChild(head);
-    var body = document.createElement('div'); body.className = 'sr-body';
     var tCounts = {}, sCounts = {}, sOrder = [];
     curHits.forEach(function(h){
       tCounts[h.e.type] = (tCounts[h.e.type] || 0) + 1;
       if(h.e.status){ if(!(h.e.status in sCounts)) sOrder.push(h.e.status); sCounts[h.e.status] = (sCounts[h.e.status] || 0) + 1; }
     });
+    srChipList = [];
+    var chiprow = document.createElement('div'); chiprow.className = 'sr-chiprow';
+    function srChip(typeKey, label, count, color){
+      var chip = document.createElement('button'); chip.type = 'button'; chip.className = 'sr-fchip';
+      var dot = document.createElement('span'); dot.className = 'sr-dot'; dot.style.background = color; dot.setAttribute('aria-hidden', 'true');
+      var lab = document.createElement('span'); lab.textContent = label;
+      var cc = document.createElement('span'); cc.className = 'sr-c'; cc.textContent = '(' + count + ')';
+      chip.appendChild(dot); chip.appendChild(lab); chip.appendChild(cc);
+      chip.addEventListener('click', function(){
+        if(typeKey === 'all'){
+          if(srAllBox){ srAllBox.checked = true; srAllBox.dispatchEvent(new Event('change')); }
+        } else {
+          var inp = srTypeBoxes[typeKey];
+          if(inp){ inp.checked = !inp.checked; inp.dispatchEvent(new Event('change')); }
+        }
+      });
+      srChipList.push({el:chip, type:typeKey});
+      return chip;
+    }
+    chiprow.appendChild(srChip('all', S.all, curHits.length, '#0B2D5B'));
+    SR_FILTER_ORDER.forEach(function(t){ if(tCounts[t]) chiprow.appendChild(srChip(t, S.types[t], tCounts[t], SR_COLORS[t])); });
+    box.appendChild(chiprow);
+    var body = document.createElement('div'); body.className = 'sr-body';
     var side = document.createElement('aside'); side.className = 'sr-side';
     var g1 = document.createElement('div'); g1.className = 'sr-group';
     var g1t = document.createElement('h4'); g1t.className = 'sr-gtitle'; g1t.textContent = S.filter;
@@ -3001,7 +3077,7 @@
       });
       side.appendChild(g2);
     }
-    var toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'sr-filtertoggle'; toggle.textContent = S.filter; toggle.setAttribute('aria-expanded', 'false');
+    var toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'sr-filtertoggle' + (sOrder.length ? '' : ' sr-nostatus'); toggle.textContent = S.more; toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', function(){
       var open = side.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -3031,10 +3107,14 @@
       var d = document.createElement('div'); d.className='none';
       d.textContent = (curLang === 'es') ? ('Sin resultados para "' + input.value.trim() + '". Pruebe un apellido, un lugar o un término como agua, presupuesto o veto.') : ('No matches for "' + input.value.trim() + '". Try a last name, a place, or a term like water, budget, or veto.');
       box.appendChild(d);
+      var soloClose = document.createElement('button'); soloClose.type = 'button'; soloClose.className = 'sr-close sr-close-solo'; soloClose.textContent = srS().close; soloClose.setAttribute('aria-label', srS().close);
+      soloClose.addEventListener('click', function(){ close(); });
+      box.appendChild(soloClose);
     } else {
       srRenderPanel();
     }
     box.classList.add('open');
+    if(window.matchMedia && window.matchMedia('(max-width:700px)').matches && !document.body.classList.contains('sr-open')){ srSavedScroll = window.scrollY; document.body.classList.add('sr-open'); }
   });
   input.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') close(); });
   document.addEventListener('click', function(ev){ if(!box.contains(ev.target) && ev.target !== input) close(); });

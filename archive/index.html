@@ -785,6 +785,17 @@
   @media print{.vband{break-after:avoid}}
   /* V6-C: view-kind suffixes in category dropdown items */
   button.cat-item .kind{margin-left:auto;padding-left:12px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+  /* Evidence label pop-up: one shared definition pop-up for every evidence
+     chip. Resting chip appearance, size and placement are unchanged; the
+     pop-up itself is fixed and out of flow, so opening it never shifts the
+     page. */
+  .chip.v,.chip.c,.chip.r,.chip.a,.chip.u{cursor:pointer;min-height:0}
+  .chip.v:focus-visible,.chip.c:focus-visible,.chip.r:focus-visible,.chip.a:focus-visible,.chip.u:focus-visible{outline:3px solid var(--desert-gold);outline-offset:2px}
+  #ev-pop{position:fixed;z-index:400;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;max-width:min(340px,92vw);width:max-content;font-size:.92rem;line-height:1.45;color:var(--charcoal)}
+  #ev-pop[hidden]{display:none !important}
+  .ev-pop-name{font-weight:800;margin:0 0 4px}
+  .ev-pop-def{margin:0 0 10px}
+  @media print{#ev-pop{display:none !important}}
   </style>
 </head>
 <body>
@@ -2582,6 +2593,12 @@
 
 <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
 
+<div id="ev-pop" role="tooltip" hidden>
+  <p class="ev-pop-name"><span data-en></span><span data-es></span></p>
+  <p class="ev-pop-def"><span data-en></span><span data-es></span></p>
+  <button type="button" class="goto" data-goto="glossary" data-anchor="glossary-labels"><span data-en>How to read the evidence labels</span><span data-es>Cómo leer las etiquetas de evidencia</span></button>
+</div>
+
 <script>
 (function(){
   var pages = {};
@@ -2973,6 +2990,7 @@
       return;
     }
     list.forEach(function(h){ srListEl.appendChild(srCard(h.e)); });
+    if(window.__bindEvPills) window.__bindEvPills(srListEl);
     srSyncChips();
   }
   function srCheckRow(name, count, accent, checked, onchg){
@@ -3826,6 +3844,227 @@
     });
   },{rootMargin:'-120px 0px -55% 0px'});
   pairs.forEach(function(p){io.observe(p.target);});
+})();
+</script>
+
+<script>
+(function(){
+  // Evidence label pop-up: one shared pop-up (id ev-pop, static markup above)
+  // bound by class to every evidence chip, plus hover-only binding for the
+  // evidence status pills rendered inside search result cards. Definitions
+  // are the Glossary "How to read the evidence labels" texts, verbatim.
+  var DEFS = {
+    v:{en:'Verified', es:'Verificado',
+       den:'Read in a primary record: an official government page, enacted bill text, adopted budget, audit, or ethics record.',
+       des:'Leído en un registro primario: una página oficial del gobierno, el texto de un proyecto aprobado, un presupuesto adoptado, una auditoría o un registro de ética.'},
+    c:{en:'Corroborated', es:'Corroborado',
+       den:'Two or more independent credible sources agree, or a credible source directly cites the underlying filing.',
+       des:'Dos o más fuentes creíbles e independientes coinciden, o una fuente creíble cita directamente el documento de base.'},
+    r:{en:'Reported', es:'Reportado',
+       den:'One credible source; not independently re-checked against the underlying record.',
+       des:'Una fuente creíble; no se revisó de forma independiente contra el registro de base.'},
+    a:{en:'Alleged', es:'Alegado',
+       den:'A complaint, lawsuit, campaign, or advocacy claim. Never an established fact.',
+       des:'Una queja, una demanda, una afirmación de campaña o de defensa de una causa. Nunca un hecho establecido.'},
+    u:{en:'Unable to Verify', es:'No se pudo verificar',
+       den:'The document that would settle the question was not found, and the site says which document that is.',
+       des:'El documento que resolvería la pregunta no se encontró, y el sitio dice cuál es ese documento.'}
+  };
+  var TEXT2KEY = {
+    'Verified':'v', 'Verificado':'v',
+    'Corroborated':'c', 'Corroborado':'c',
+    'Reported':'r', 'Reportado':'r',
+    'Alleged':'a', 'Alegado':'a',
+    'Unable to Verify':'u', 'No se pudo verificar':'u',
+    'Unverified':'u', 'Unverified reconciliation':'u', 'Conciliación sin verificar':'u'
+  };
+  var pop = document.getElementById('ev-pop');
+  if(!pop) return;
+  var nEn = pop.querySelector('.ev-pop-name span[data-en]');
+  var nEs = pop.querySelector('.ev-pop-name span[data-es]');
+  var dEn = pop.querySelector('.ev-pop-def span[data-en]');
+  var dEs = pop.querySelector('.ev-pop-def span[data-es]');
+  var anchor = null, openTime = 0, closeTimer = null;
+  var popHover = false, anchorHover = false;
+
+  function cancelClose(){ if(closeTimer){ clearTimeout(closeTimer); closeTimer = null; } }
+  function setExpanded(el, val){ if(el && el.__evStatic) el.setAttribute('aria-expanded', val ? 'true' : 'false'); }
+  function fill(key, el){
+    var d = DEFS[key]; if(!d) return;
+    // Title: the anchor's own visible label, not the canonical definition
+    // name, so a chip reading "Unverified" opens a pop-up titled
+    // "Unverified" while keeping the Unable to Verify definition below.
+    // The definition paragraph stays keyed by chip class, unchanged.
+    var nameEn = d.en, nameEs = d.es;
+    var aEn = null, aEs = null;
+    if(el && el.querySelector){
+      var spEn = el.querySelector('span[data-en]');
+      var spEs = el.querySelector('span[data-es]');
+      if(spEn) aEn = (spEn.textContent || '').trim();
+      if(spEs) aEs = (spEs.textContent || '').trim();
+    }
+    if(aEn) nameEn = aEn;
+    if(aEs) nameEs = aEs;
+    if(!aEn && !aEs && el){
+      // Search pills carry plain text in the active language only.
+      var t = (el.textContent || '').trim();
+      if(t){
+        if(document.documentElement.classList.contains('lang-es')) nameEs = t;
+        else nameEn = t;
+      }
+    }
+    if(nEn) nEn.textContent = nameEn;
+    if(nEs) nEs.textContent = nameEs;
+    if(dEn) dEn.textContent = d.den;
+    if(dEs) dEs.textContent = d.des;
+  }
+  function position(){
+    if(!anchor || pop.hidden) return;
+    var r = anchor.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = r.left + (r.width / 2) - (pw / 2);
+    left = Math.max(8, Math.min(left, vw - pw - 8));
+    var top = r.top - ph - 8;
+    if(top < 8){
+      top = r.bottom + 8;
+      if(top + ph > vh - 8) top = Math.max(8, vh - ph - 8);
+    }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+  function openFor(el, key){
+    if(!DEFS[key]) return;
+    cancelClose();
+    if(anchor === el && !pop.hidden){ position(); return; }
+    if(anchor && anchor !== el) setExpanded(anchor, false);
+    anchor = el;
+    fill(key, el);
+    pop.hidden = false;
+    pop.style.visibility = 'hidden';
+    position();
+    pop.style.visibility = '';
+    setExpanded(el, true);
+    openTime = Date.now();
+  }
+  function closePop(){
+    cancelClose();
+    if(anchor) setExpanded(anchor, false);
+    anchor = null;
+    popHover = false; anchorHover = false;
+    pop.hidden = true;
+  }
+  window.__closeEvPop = closePop;
+  function scheduleClose(){
+    cancelClose();
+    closeTimer = setTimeout(function(){
+      if(popHover || anchorHover) return;
+      var ae = document.activeElement;
+      if(ae && pop.contains(ae)) return;
+      if(ae && ae === anchor) return;
+      closePop();
+    }, 220);
+  }
+
+  // Pop-up self: moving into it (mouse or focus) keeps it open.
+  pop.addEventListener('mouseenter', function(){ popHover = true; cancelClose(); });
+  pop.addEventListener('mouseleave', function(){ popHover = false; scheduleClose(); });
+  pop.addEventListener('focusout', function(){
+    setTimeout(function(){
+      var ae = document.activeElement;
+      if(ae && pop.contains(ae)) return;
+      if(ae && ae === anchor) return;
+      closePop();
+    }, 0);
+  });
+  var gotoBtn = pop.querySelector('.goto');
+  if(gotoBtn) gotoBtn.addEventListener('click', function(){ closePop(); });
+
+  // Static evidence chips: hover, keyboard focus and click/tap (toggle).
+  function chipKey(el){
+    if(el.classList.contains('v')) return 'v';
+    if(el.classList.contains('c')) return 'c';
+    if(el.classList.contains('r')) return 'r';
+    if(el.classList.contains('a')) return 'a';
+    if(el.classList.contains('u')) return 'u';
+    return null;
+  }
+  document.querySelectorAll('.chip.v, .chip.c, .chip.r, .chip.a, .chip.u').forEach(function(el){
+    var key = chipKey(el); if(!key) return;
+    el.__evStatic = true;
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-haspopup', 'true');
+    el.setAttribute('aria-expanded', 'false');
+    el.setAttribute('aria-controls', 'ev-pop');
+    el.addEventListener('mouseenter', function(){ anchorHover = true; openFor(el, key); });
+    el.addEventListener('mouseleave', function(){ anchorHover = false; scheduleClose(); });
+    el.addEventListener('focus', function(){ openFor(el, key); });
+    el.addEventListener('focusout', function(){
+      setTimeout(function(){
+        var ae = document.activeElement;
+        if(ae && pop.contains(ae)) return;
+        if(ae === el) return;
+        if(anchor === el) closePop();
+      }, 0);
+    });
+    el.addEventListener('click', function(){
+      if(anchor === el && !pop.hidden){
+        if(Date.now() - openTime > 400) closePop();
+      } else {
+        openFor(el, key);
+      }
+    });
+  });
+
+  // Search result pills: hover only. The pill sits inside the card button,
+  // so its click keeps belonging to the card and it takes no focus.
+  function bindPill(el){
+    if(el.__evBound) return;
+    var key = TEXT2KEY[(el.textContent || '').trim()];
+    if(!key) return;
+    el.__evBound = true;
+    el.addEventListener('mouseenter', function(){ anchorHover = true; openFor(el, key); });
+    el.addEventListener('mouseleave', function(){ anchorHover = false; scheduleClose(); });
+  }
+  function bindPills(root){
+    (root || document).querySelectorAll('.sr-status').forEach(bindPill);
+  }
+  window.__bindEvPills = bindPills;
+  var resultsBox = document.getElementById('siteResults');
+  if(resultsBox && window.MutationObserver){
+    new MutationObserver(function(){ bindPills(resultsBox); }).observe(resultsBox, {childList:true, subtree:true});
+  }
+
+  // Global closes: outside click/tap, Escape (focus returns to the chip),
+  // view switches and language toggles. Reposition on scroll and resize.
+  document.addEventListener('click', function(ev){
+    if(pop.hidden) return;
+    var t = ev.target;
+    if(t && pop.contains(t)) return;
+    if(t && t.closest && t.closest('.chip.v, .chip.c, .chip.r, .chip.a, .chip.u')) return;
+    closePop();
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && !pop.hidden){
+      var a = anchor;
+      closePop();
+      if(a && a.__evStatic && a.focus) a.focus();
+    }
+  });
+  window.addEventListener('resize', position);
+  window.addEventListener('scroll', position, true);
+  if(window.__showPage){
+    var origShow = window.__showPage;
+    window.__showPage = function(){ closePop(); return origShow.apply(this, arguments); };
+  }
+  if(window.__setLang){
+    var origLang = window.__setLang;
+    window.__setLang = function(){ closePop(); return origLang.apply(this, arguments); };
+  }
+  document.querySelectorAll('[data-lang-set]').forEach(function(b){
+    b.addEventListener('click', function(){ closePop(); });
+  });
 })();
 </script>
 </body>

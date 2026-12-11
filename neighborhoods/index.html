@@ -749,6 +749,8 @@
   /* V6-B: Voting compartment bands */
   .vband{font-family:var(--font-heading);font-weight:700}
   @media print{.vband{break-after:avoid}}
+  /* V6-C: view-kind suffixes in category dropdown items */
+  button.cat-item .kind{margin-left:auto;padding-left:12px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
   </style>
 </head>
 <body>
@@ -924,6 +926,7 @@
     <button type="button" class="util-link" data-goto="home"><span data-en>About</span><span data-es>Acerca de</span></button>
     <button type="button" class="util-link" data-goto="glossary" aria-label="Sources and Methods" data-al-en="Sources and Methods" data-al-es="Fuentes y métodos"><span class="lbl-full"><span data-en>Sources and Methods</span><span data-es>Fuentes y métodos</span></span><span class="lbl-short" aria-hidden="true"><span data-en>Methods</span><span data-es>Métodos</span></span></button>
     <button type="button" class="util-link" data-util="contact" data-goto="glossary"><span data-en>Contact</span><span data-es>Contacto</span></button>
+    <button type="button" class="util-link" data-goto="archive"><span data-en>Archive</span><span data-es>Archivo</span></button>
     <span class="lang-toggle" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn" data-lang-set="en" aria-pressed="true" aria-label="English"><span class="lbl-full">English</span><span class="lbl-short" aria-hidden="true">EN</span></button><span class="lang-sep" aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang-set="es" aria-pressed="false" aria-label="Español"><span class="lbl-full">Español</span><span class="lbl-short" aria-hidden="true">ES</span></button></span>
     <span class="util-spacer"></span>
     <button type="button" class="util-support" data-goto="home" data-anchor="support" aria-label="Support Independent Journalism" data-al-en="Support Independent Journalism" data-al-es="Apoye el periodismo independiente"><span class="lbl-full"><span data-en>Support Independent Journalism</span><span data-es>Apoye el periodismo independiente</span></span><span class="lbl-short" aria-hidden="true"><span data-en>Support</span><span data-es>Apoye</span></span></button>
@@ -976,38 +979,37 @@
   </div>
   <div class="cat-menus">
     <div class="cat-menu" id="catmenu-politics" role="menu" aria-labelledby="catbtn-politics" hidden>
-      <button type="button" class="cat-item" role="menuitem" data-page="home"><span data-en>Overview</span><span data-es>Resumen</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="people"><span data-en>Report Cards</span><span data-es>Fichas de evaluación</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="promises"><span data-en>Promise Tracker</span><span data-es>Seguimiento de promesas</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="investigations"><span data-en>Investigations</span><span data-es>Investigaciones</span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="home" aria-label="Overview, reporting" data-al-en="Overview, reporting" data-al-es="Resumen, reportajes"><span data-en>Overview</span><span data-es>Resumen</span><span class="kind" aria-hidden="true"><span data-en>Reporting</span><span data-es>Reportajes</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="people" aria-label="Report Cards, tracker" data-al-en="Report Cards, tracker" data-al-es="Fichas de evaluación, seguimiento"><span data-en>Report Cards</span><span data-es>Fichas de evaluación</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="promises" aria-label="Promise Tracker, tracker" data-al-en="Promise Tracker, tracker" data-al-es="Seguimiento de promesas, seguimiento"><span data-en>Promise Tracker</span><span data-es>Seguimiento de promesas</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="investigations" aria-label="Investigations, reporting" data-al-en="Investigations, reporting" data-al-es="Investigaciones, reportajes"><span data-en>Investigations</span><span data-es>Investigaciones</span><span class="kind" aria-hidden="true"><span data-en>Reporting</span><span data-es>Reportajes</span></span></button>
     </div>
     <div class="cat-menu" id="catmenu-government" role="menu" aria-labelledby="catbtn-government" hidden>
-      <button type="button" class="cat-item" role="menuitem" data-page="nlv"><span data-en>North Las Vegas</span><span data-es>North Las Vegas</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="region"><span data-en>County &amp; Schools</span><span data-es>Condado y escuelas</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="state"><span data-en>State Government</span><span data-es>Gobierno estatal</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="meetings"><span data-en>Meetings &amp; Decisions</span><span data-es>Reuniones y decisiones</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="laws"><span data-en>Laws &amp; Decisions</span><span data-es>Leyes y decisiones</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="session"><span data-en>2027 Legislature</span><span data-es>Legislatura de 2027</span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="nlv" aria-label="North Las Vegas, reference" data-al-en="North Las Vegas, reference" data-al-es="North Las Vegas, referencia"><span data-en>North Las Vegas</span><span data-es>North Las Vegas</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="region" aria-label="County &amp; Schools, reference" data-al-en="County &amp; Schools, reference" data-al-es="Condado y escuelas, referencia"><span data-en>County &amp; Schools</span><span data-es>Condado y escuelas</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="state" aria-label="State Government, reference" data-al-en="State Government, reference" data-al-es="Gobierno estatal, referencia"><span data-en>State Government</span><span data-es>Gobierno estatal</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="meetings" aria-label="Meetings &amp; Decisions, tracker" data-al-en="Meetings &amp; Decisions, tracker" data-al-es="Reuniones y decisiones, seguimiento"><span data-en>Meetings &amp; Decisions</span><span data-es>Reuniones y decisiones</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="laws" aria-label="Laws &amp; Decisions, tracker" data-al-en="Laws &amp; Decisions, tracker" data-al-es="Leyes y decisiones, seguimiento"><span data-en>Laws &amp; Decisions</span><span data-es>Leyes y decisiones</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="session" aria-label="2027 Legislature, tracker" data-al-en="2027 Legislature, tracker" data-al-es="Legislatura de 2027, seguimiento"><span data-en>2027 Legislature</span><span data-es>Legislatura de 2027</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
     </div>
     <div class="cat-menu" id="catmenu-elections" role="menu" aria-labelledby="catbtn-elections" hidden>
-      <button type="button" class="cat-item" role="menuitem" data-page="elections"><span data-en>2026 Elections</span><span data-es>Elecciones de 2026</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="voting"><span data-en>Voting &amp; Ballot</span><span data-es>Votación y boleta</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="finder"><span data-en>Who Represents Me?</span><span data-es>¿Quién me representa?</span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="elections" aria-label="2026 Elections, reference" data-al-en="2026 Elections, reference" data-al-es="Elecciones de 2026, referencia"><span data-en>2026 Elections</span><span data-es>Elecciones de 2026</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="voting" aria-label="Voting &amp; Ballot, reference" data-al-en="Voting &amp; Ballot, reference" data-al-es="Votación y boleta, referencia"><span data-en>Voting &amp; Ballot</span><span data-es>Votación y boleta</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="finder" aria-label="Who Represents Me?, reference" data-al-en="Who Represents Me?, reference" data-al-es="¿Quién me representa?, referencia"><span data-en>Who Represents Me?</span><span data-es>¿Quién me representa?</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
     </div>
     <div class="cat-menu" id="catmenu-policy" role="menu" aria-labelledby="catbtn-policy" hidden>
-      <button type="button" class="cat-item" role="menuitem" data-page="issues"><span data-en>Issues</span><span data-es>Temas</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="neighborhoods"><span data-en>Neighborhoods</span><span data-es>Vecindarios</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="whatsnext"><span data-en>What&rsquo;s Next</span><span data-es>Qué sigue</span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="issues" aria-label="Issues, reporting" data-al-en="Issues, reporting" data-al-es="Temas, reportajes"><span data-en>Issues</span><span data-es>Temas</span><span class="kind" aria-hidden="true"><span data-en>Reporting</span><span data-es>Reportajes</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="neighborhoods" aria-label="Neighborhoods, tracker" data-al-en="Neighborhoods, tracker" data-al-es="Vecindarios, seguimiento"><span data-en>Neighborhoods</span><span data-es>Vecindarios</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="whatsnext" aria-label="What&rsquo;s Next, tracker" data-al-en="What&rsquo;s Next, tracker" data-al-es="Qué sigue, seguimiento"><span data-en>What&rsquo;s Next</span><span data-es>Qué sigue</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
     </div>
     <div class="cat-menu" id="catmenu-publicmoney" role="menu" aria-labelledby="catbtn-publicmoney" hidden>
-      <button type="button" class="cat-item" role="menuitem" data-page="money"><span data-en>Campaign Money</span><span data-es>Dinero de campaña</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="spending"><span data-en>Your Tax Money</span><span data-es>El dinero de sus impuestos</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="budget"><span data-en>Budget Explorer</span><span data-es>Explorador del presupuesto</span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="money" aria-label="Campaign Money, tracker" data-al-en="Campaign Money, tracker" data-al-es="Dinero de campaña, seguimiento"><span data-en>Campaign Money</span><span data-es>Dinero de campaña</span><span class="kind" aria-hidden="true"><span data-en>Tracker</span><span data-es>Seguimiento</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="spending" aria-label="Your Tax Money, reference" data-al-en="Your Tax Money, reference" data-al-es="El dinero de sus impuestos, referencia"><span data-en>Your Tax Money</span><span data-es>El dinero de sus impuestos</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="budget" aria-label="Budget Explorer, reference" data-al-en="Budget Explorer, reference" data-al-es="Explorador del presupuesto, referencia"><span data-en>Budget Explorer</span><span data-es>Explorador del presupuesto</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
     </div>
     <div class="cat-menu" id="catmenu-ournevada" role="menu" aria-labelledby="catbtn-ournevada" hidden>
-      <button type="button" class="cat-item" role="menuitem" data-page="glossary"><span data-en>Glossary &amp; Sources</span><span data-es>Glosario y fuentes</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="archive"><span data-en>Archive</span><span data-es>Archivo</span></button>
-      <button type="button" class="cat-item" role="menuitem" data-page="home"><span data-en>Overview</span><span data-es>Resumen</span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="glossary" aria-label="Glossary &amp; Sources, reference" data-al-en="Glossary &amp; Sources, reference" data-al-es="Glosario y fuentes, referencia"><span data-en>Glossary &amp; Sources</span><span data-es>Glosario y fuentes</span><span class="kind" aria-hidden="true"><span data-en>Reference</span><span data-es>Referencia</span></span></button>
+      <button type="button" class="cat-item" role="menuitem" data-page="home" aria-label="Overview, reporting" data-al-en="Overview, reporting" data-al-es="Resumen, reportajes"><span data-en>Overview</span><span data-es>Resumen</span><span class="kind" aria-hidden="true"><span data-en>Reporting</span><span data-es>Reportajes</span></span></button>
     </div>
   </div>
 </nav>
@@ -2572,7 +2574,7 @@
     });
   }
   var btns = document.querySelectorAll('.cat-item[data-page], .tool-link[data-page]');
-  var CATMAP = {people:'politics', promises:'politics', investigations:'politics', nlv:'government', region:'government', state:'government', meetings:'government', laws:'government', session:'government', elections:'elections', voting:'elections', finder:'elections', issues:'policy', neighborhoods:'policy', whatsnext:'policy', money:'publicmoney', spending:'publicmoney', budget:'publicmoney', glossary:'ournevada', archive:'ournevada'};
+  var CATMAP = {people:'politics', promises:'politics', investigations:'politics', nlv:'government', region:'government', state:'government', meetings:'government', laws:'government', session:'government', elections:'elections', voting:'elections', finder:'elections', issues:'policy', neighborhoods:'policy', whatsnext:'policy', money:'publicmoney', spending:'publicmoney', budget:'publicmoney', glossary:'ournevada'};
   var catBtns = document.querySelectorAll('.cat-btn');
   function syncCats(name){
     var cat = CATMAP[name];

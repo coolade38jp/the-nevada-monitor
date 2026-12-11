@@ -139,6 +139,7 @@
   .chip.a{background:var(--redbg);color:var(--red)}
   .chip.u{background:var(--graybg);color:var(--gray)}
   .chip.status{background:var(--surface2);color:var(--charcoal);text-transform:none;letter-spacing:0;font-size:.85rem;white-space:normal;line-height:1.35}
+  a.chip{text-decoration:none}
 
   table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.92rem}
   th{background:var(--nevada-navy);color:#fff;text-align:left;padding:9px 12px;font-size:.82rem;letter-spacing:.03em}
@@ -785,17 +786,6 @@
   @media print{.vband{break-after:avoid}}
   /* V6-C: view-kind suffixes in category dropdown items */
   button.cat-item .kind{margin-left:auto;padding-left:12px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
-  /* Evidence label pop-up: one shared definition pop-up for every evidence
-     chip. Resting chip appearance, size and placement are unchanged; the
-     pop-up itself is fixed and out of flow, so opening it never shifts the
-     page. */
-  .chip.v,.chip.c,.chip.r,.chip.a,.chip.u{cursor:pointer;min-height:0}
-  .chip.v:focus-visible,.chip.c:focus-visible,.chip.r:focus-visible,.chip.a:focus-visible,.chip.u:focus-visible{outline:3px solid var(--desert-gold);outline-offset:2px}
-  #ev-pop{position:fixed;z-index:400;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;max-width:min(340px,92vw);width:max-content;font-size:.92rem;line-height:1.45;color:var(--charcoal)}
-  #ev-pop[hidden]{display:none !important}
-  .ev-pop-name{font-weight:800;margin:0 0 4px}
-  .ev-pop-def{margin:0 0 10px}
-  @media print{#ev-pop{display:none !important}}
   </style>
 </head>
 <body>
@@ -1456,7 +1446,7 @@
     <tr><th scope="row"><span data-en>Largest identified conduit</span><span data-es>Conducto identificado más grande</span></th><td><span data-en>Robert Bigelow (hotel owner, longtime Lombardo donor): <a href="https://eurekasentinel.com/2026/10/22/our-top-takeaways-from-nevadas-new-campaign-finance-reports/" target="_blank" rel="noopener">$6M</a> to the RGA&rsquo;s Nevada PAC</span><span data-es>Robert Bigelow (dueño de hotel, donante de Lombardo desde hace mucho tiempo): <a href="https://eurekasentinel.com/2026/10/22/our-top-takeaways-from-nevadas-new-campaign-finance-reports/" target="_blank" rel="noopener">$6M</a> para el PAC de Nevada de la RGA</span></td><td><span data-en>Illinois Gov. J.B. Pritzker: $400,000 to A More Affordable Nevada</span><span data-es>El gobernador de Illinois, J.B. Pritzker: $400,000 para A More Affordable Nevada</span> <span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></td></tr>
     <tr><th scope="row"><span data-en>Nonprofit (&ldquo;dark money&rdquo;) channel</span><span data-es>Canal de organizaciones sin fines de lucro («dinero oscuro»)</span></th><td><span data-en>Service First Fund, a nonprofit created for Lombardo&rsquo;s 2023 inauguration, spent about <a href="https://www.brennancenter.org/our-work/analysis-opinion/whos-trying-buy-governors-mansion" target="_blank" rel="noopener">$4M</a> on summer ads. Better Nevada also received $750,000 from a Virginia nonprofit and $1.8M from Nevada Way PAC</span><span data-es>Service First Fund, una organización sin fines de lucro creada para la toma de posesión de Lombardo en 2023, gastó cerca de <a href="https://www.brennancenter.org/our-work/analysis-opinion/whos-trying-buy-governors-mansion" target="_blank" rel="noopener">$4M</a> en anuncios de verano. Better Nevada también recibió $750,000 de una organización sin fines de lucro de Virginia y $1.8M de Nevada Way PAC</span></td><td><span data-en>No equivalent nonprofit figure was documented for Ford in the sources located</span><span data-es>No se documentó una cifra equivalente de una organización sin fines de lucro para Ford en las fuentes localizadas</span></td></tr></tbody>
   </table></div>
-  <div class="card"><h4><span data-en>A warning about &ldquo;total raised&rdquo; numbers</span><span data-es>Una advertencia sobre las cifras de «total recaudado»</span> <span class="chip u"><span data-en>Unverified reconciliation</span><span data-es>Conciliación sin verificar</span></span></h4><p style="margin-bottom:0"><span data-en>Published tallies conflict because they cover different periods and committees. One tally (Jan. 2025 to Sep. 2026) lists Lombardo raising <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">$10.64M</a> and Ford $7.20M; a gaming-press summary of January to September 2026 alone lists $6.1M and $4.9M in direct contributions. Do not cite a single &ldquo;total raised&rdquo; for either candidate without stating the period and the committee. What is solid: the cash-on-hand figures, <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">the Q3 direct amounts</a>, and the PAC and association amounts above.</span><span data-es>Los conteos publicados no coinciden porque cubren períodos y comités diferentes. Un conteo (de ene. de 2025 a sep. de 2026) indica que Lombardo recaudó <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">$10.64M</a> y Ford $7.20M; un resumen de la prensa del juego, solo de enero a septiembre de 2026, indica $6.1M y $4.9M en contribuciones directas. No cite un solo «total recaudado» para ningún candidato sin indicar el período y el comité. Lo que sí es sólido: las cifras de dinero en caja, <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">los montos directos de Q3</a> y los montos de los PAC y las asociaciones de arriba.</span></p></div>
+  <div class="card"><h4><span data-en>A warning about &ldquo;total raised&rdquo; numbers</span><span data-es>Una advertencia sobre las cifras de «total recaudado»</span> <a class="chip u" href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener"><span data-en>Unverified reconciliation</span><span data-es>Conciliación sin verificar</span></a></h4><p style="margin-bottom:0"><span data-en>Published tallies conflict because they cover different periods and committees. One tally (Jan. 2025 to Sep. 2026) lists Lombardo raising <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">$10.64M</a> and Ford $7.20M; a gaming-press summary of January to September 2026 alone lists $6.1M and $4.9M in direct contributions. Do not cite a single &ldquo;total raised&rdquo; for either candidate without stating the period and the committee. What is solid: the cash-on-hand figures, <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">the Q3 direct amounts</a>, and the PAC and association amounts above.</span><span data-es>Los conteos publicados no coinciden porque cubren períodos y comités diferentes. Un conteo (de ene. de 2025 a sep. de 2026) indica que Lombardo recaudó <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">$10.64M</a> y Ford $7.20M; un resumen de la prensa del juego, solo de enero a septiembre de 2026, indica $6.1M y $4.9M en contribuciones directas. No cite un solo «total recaudado» para ningún candidato sin indicar el período y el comité. Lo que sí es sólido: las cifras de dinero en caja, <a href="https://www.gopwatchnv.com/governor" target="_blank" rel="noopener">los montos directos de Q3</a> y los montos de los PAC y las asociaciones de arriba.</span></p></div>
 
   <h3 class="sec" id="money-names"><span data-en>Why the same names keep appearing</span><span data-es>Por qué aparecen siempre los mismos nombres</span></h3>
   <div class="tblwrap"><table>
@@ -1515,14 +1505,14 @@
     <thead><tr><th scope="col"><span data-en>Government</span><span data-es>Gobierno</span></th><th scope="col"><span data-en>Fiscal year</span><span data-es>Año fiscal</span></th><th scope="col"><span data-en>Headline figure</span><span data-es>Cifra principal</span></th><th scope="col"><span data-en>Evidence</span><span data-es>Evidencia</span></th></tr></thead>
     <tbody><tr><th scope="row">North Las Vegas</th><td><span data-en>FY 2025-26 tentative</span><span data-es>Año fiscal 2025-26 tentativo</span></td><td><span data-en>$993.3M; revenues exceeded expenses by $589,000; staffing 1,959; ending fund balance 30.47% (about 3.5 months)</span><span data-es>$993.3M; los ingresos superaron los gastos por $589,000; personal 1,959; saldo final de fondos 30.47% (cerca de 3.5 meses)</span></td><td><span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span> <span data-en>from official council minutes</span><span data-es>de las actas oficiales del concejo</span></td></tr>
     <tr><th scope="row">North Las Vegas</th><td><span data-en>FY 2026-27 final</span><span data-es>Año fiscal 2026-27 final</span></td><td><span data-en>$1.05B appropriations ($1.02B city + $17.5M redevelopment + $5.3M library); ending balance target 39.83%. About +5.7% against the FY26 tentative headline: indicative only, since tentative and final figures are not directly comparable</span><span data-es>$1.05B en asignaciones ($1.02B de la ciudad + $17.5M de reurbanización + $5.3M de bibliotecas); meta de saldo final 39.83%. Cerca de +5.7% frente a la cifra principal tentativa de FY26: solo indicativo, porque las cifras tentativas y finales no son directamente comparables</span></td><td><span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></td></tr>
-    <tr><th scope="row"><span data-en>North Las Vegas capital plan</span><span data-es>Plan de capital de North Las Vegas</span></th><td><a href="https://www.cityofnorthlasvegas.com/home/showpublisheddocument/9695/639183344924370000" target="_blank" rel="noopener">CIP 2027-31</a></td><td><span data-en><a href="https://www.cityofnorthlasvegas.com/home/showpublisheddocument/9695/639183344924370000" target="_blank" rel="noopener">$958,617,952</a> over five years; FY27 is $267,855,272 (27.94%). The prior CIP (2025-29) was $977,050,941: essentially flat in nominal terms, a real-terms decline if inflation is positive</span><span data-es><a href="https://www.cityofnorthlasvegas.com/home/showpublisheddocument/9695/639183344924370000" target="_blank" rel="noopener">$958,617,952</a> en cinco años; FY27 es $267,855,272 (27.94%). El CIP anterior (2025-29) fue de $977,050,941: en esencia plano en términos nominales, una baja en términos reales si la inflación es positiva</span></td><td><span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span><span data-en>, official CIP documents</span><span data-es>, documentos oficiales del CIP</span></td></tr>
+    <tr><th scope="row"><span data-en>North Las Vegas capital plan</span><span data-es>Plan de capital de North Las Vegas</span></th><td><a href="https://www.cityofnorthlasvegas.com/home/showpublisheddocument/9695/639183344924370000" target="_blank" rel="noopener">CIP 2027-31</a></td><td><span data-en><a href="https://www.cityofnorthlasvegas.com/home/showpublisheddocument/9695/639183344924370000" target="_blank" rel="noopener">$958,617,952</a> over five years; FY27 is $267,855,272 (27.94%). The prior CIP (2025-29) was $977,050,941: essentially flat in nominal terms, a real-terms decline if inflation is positive</span><span data-es><a href="https://www.cityofnorthlasvegas.com/home/showpublisheddocument/9695/639183344924370000" target="_blank" rel="noopener">$958,617,952</a> en cinco años; FY27 es $267,855,272 (27.94%). El CIP anterior (2025-29) fue de $977,050,941: en esencia plano en términos nominales, una baja en términos reales si la inflación es positiva</span></td><td><a class="chip v" href="https://www.cityofnorthlasvegas.com/home/showpublisheddocument/9695/639183344924370000" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a><span data-en>, official CIP documents</span><span data-es>, documentos oficiales del CIP</span></td></tr>
     <tr><th scope="row"><span data-en>North Las Vegas utilities</span><span data-es>Servicios públicos de North Las Vegas</span></th><td>FY 2025-26</td><td><span data-en>$215.6M, up 8.3%; capital $103.2M. Of the $16.2M increase, $15.8M was capital</span><span data-es>$215.6M, un aumento del 8.3%; capital $103.2M. Del aumento de $16.2M, $15.8M fue capital</span></td><td><span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></td></tr>
-    <tr><th scope="row"><span data-en>Clark County</span><span data-es>Condado de Clark</span></th><td><span data-en><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">FY 2027 final</a></span><span data-es><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">Año fiscal 2027 final</a></span></td><td><span data-en>Governmental funds <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10,407,575,023</a> in expenditures, plus proprietary funds $2,891,018,635. Property-tax revenue across five funds: $814,672,682 at a rate of $0.6541 per $100 of assessed value</span><span data-es>Fondos gubernamentales: <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10,407,575,023</a> en gastos, más fondos empresariales: $2,891,018,635. Ingresos por impuesto predial en cinco fondos: $814,672,682, a una tasa de $0.6541 por cada $100 de valor tasado</span></td><td><span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span><span data-en>, <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">filed budget</a></span><span data-es>, <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">presupuesto presentado</a></span></td></tr>
+    <tr><th scope="row"><span data-en>Clark County</span><span data-es>Condado de Clark</span></th><td><span data-en><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">FY 2027 final</a></span><span data-es><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">Año fiscal 2027 final</a></span></td><td><span data-en>Governmental funds <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10,407,575,023</a> in expenditures, plus proprietary funds $2,891,018,635. Property-tax revenue across five funds: $814,672,682 at a rate of $0.6541 per $100 of assessed value</span><span data-es>Fondos gubernamentales: <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10,407,575,023</a> en gastos, más fondos empresariales: $2,891,018,635. Ingresos por impuesto predial en cinco fondos: $814,672,682, a una tasa de $0.6541 por cada $100 de valor tasado</span></td><td><a class="chip v" href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a><span data-en>, <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">filed budget</a></span><span data-es>, <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">presupuesto presentado</a></span></td></tr>
     <tr><th scope="row"><span data-en>Clark County</span><span data-es>Condado de Clark</span></th><td><span data-en>FY 2026 adoption</span><span data-es>Adopción del año fiscal 2026</span></td><td><span data-en>General Fund operating revenues about $2.1B, about 43% from consolidated tax. Staff disclosed consolidated tax down 6% year over year and a $27.8M structural deficit, covered with one-time capital transfers plus monthly monitoring</span><span data-es>Ingresos operativos del Fondo General de cerca de $2.1B, cerca del 43% del impuesto consolidado. El personal informó que el impuesto consolidado bajó un 6% frente al año anterior y que hay un déficit estructural de $27.8M, cubierto con transferencias de capital por única vez más un seguimiento mensual</span></td><td><span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span> <span data-en>from proceedings</span><span data-es>de las actas</span></td></tr>
     <tr><th scope="row">CCSD</th><td><span data-en><a href="https://ccsd.community.diligentoneplatform.com/document/63572?lastModified=639190571644830000" target="_blank" rel="noopener">FY 2026 amended final</a></span><span data-es><a href="https://ccsd.community.diligentoneplatform.com/document/63572?lastModified=639190571644830000" target="_blank" rel="noopener">Año fiscal 2026 final enmendado</a></span></td><td><span data-en>Net authorized spending about $9.02B; general fund about $4B; special education $748M. Opening fund balance was revised down by $164.3M against the final budget</span><span data-es>Gasto neto autorizado de cerca de $9.02B; fondo general de cerca de $4B; educación especial $748M. El saldo inicial de fondos se revisó a la baja por $164.3M frente al presupuesto final</span></td><td><span class="chip c"><span data-en>Corroborated</span><span data-es>Corroborado</span></span></td></tr>
-    <tr><th scope="row">CCSD</th><td><span data-en><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">FY 2027 final</a></span><span data-es><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">Año fiscal 2027 final</a></span></td><td><span data-en>Resources <a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">$9.407B</a>; net authorized spending $8.561B; state education funding $3.61B</span><span data-es>Recursos <a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">$9.407B</a>; gasto neto autorizado $8.561B; financiamiento estatal de educación $3.61B</span></td><td><span class="chip c"><span data-en>Corroborated</span><span data-es>Corroborado</span></span> <span data-en>from board proceedings</span><span data-es>de las actas de la junta</span></td></tr>
-    <tr><th scope="row"><span data-en>City of Las Vegas</span><span data-es>Ciudad de Las Vegas</span></th><td><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">FY 2026</a></td><td><span data-en><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> all funds, $594M capital, a $24.9M deficit noted, before the Badlands second payment of $36M due July 1, 2026</span><span data-es><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> en todos los fondos, $594M de capital, un déficit anotado de $24.9M, antes del segundo pago de Badlands de $36M con vencimiento el 1 de julio de 2026</span></td><td><span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></td></tr>
-    <tr><th scope="row"><span data-en>Nevada K-12 (state)</span><span data-es>Nevada K-12 (estado)</span></th><td><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">FY26 / FY27</a></td><td><span data-en>Base per pupil <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$9,416</a> / $9,486 statewide; total support $13,889 / $13,963 per pupil</span><span data-es>Base por alumno <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$9,416</a> / $9,486 en todo el estado; apoyo total $13,889 / $13,963 por alumno</span></td><td><span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span>, <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500</a></td></tr></tbody>
+    <tr><th scope="row">CCSD</th><td><span data-en><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">FY 2027 final</a></span><span data-es><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">Año fiscal 2027 final</a></span></td><td><span data-en>Resources <a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">$9.407B</a>; net authorized spending $8.561B; state education funding $3.61B</span><span data-es>Recursos <a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">$9.407B</a>; gasto neto autorizado $8.561B; financiamiento estatal de educación $3.61B</span></td><td><a class="chip c" href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener"><span data-en>Corroborated</span><span data-es>Corroborado</span></a> <span data-en>from board proceedings</span><span data-es>de las actas de la junta</span></td></tr>
+    <tr><th scope="row"><span data-en>City of Las Vegas</span><span data-es>Ciudad de Las Vegas</span></th><td><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">FY 2026</a></td><td><span data-en><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> all funds, $594M capital, a $24.9M deficit noted, before the Badlands second payment of $36M due July 1, 2026</span><span data-es><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> en todos los fondos, $594M de capital, un déficit anotado de $24.9M, antes del segundo pago de Badlands de $36M con vencimiento el 1 de julio de 2026</span></td><td><a class="chip r" href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener"><span data-en>Reported</span><span data-es>Reportado</span></a></td></tr>
+    <tr><th scope="row"><span data-en>Nevada K-12 (state)</span><span data-es>Nevada K-12 (estado)</span></th><td><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">FY26 / FY27</a></td><td><span data-en>Base per pupil <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$9,416</a> / $9,486 statewide; total support $13,889 / $13,963 per pupil</span><span data-es>Base por alumno <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$9,416</a> / $9,486 en todo el estado; apoyo total $13,889 / $13,963 por alumno</span></td><td><a class="chip v" href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a>, <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500</a></td></tr></tbody>
   </table></div>
   <p class="src"><span data-en>Clark County FY 2027 final budget (filed June 1, 2026):</span><span data-es>Presupuesto final del Condado de Clark para el año fiscal 2027 (presentado el 1 de junio de 2026):</span> <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">clarkcountynv.gov</a></p>
 
@@ -1530,8 +1520,8 @@
   <div class="tblwrap"><table>
     <caption class="sr-only"><span data-en>Debt</span><span data-es>Deuda</span></caption>
     <thead><tr><th scope="col"><span data-en>Government</span><span data-es>Gobierno</span></th><th scope="col"><span data-en>Debt</span><span data-es>Deuda</span></th></tr></thead>
-    <tbody><tr><th scope="row">Clark County <span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span></th><td><span data-en>Self-supporting general obligation (consolidated-tax) bonds: <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:12180b59-4932-40a6-8fcc-53ad38bcecf2/original/as/2026-Debt-Management-Policy.pdf" target="_blank" rel="noopener">$371,815,000</a> in principal plus $121,750,100 in interest, $493,565,100 in scheduled requirements in the FY 2026-27 Debt Management Policy table located. The policy&rsquo;s remaining-capacity figures were ambiguously labeled in the excerpt, so no capacity conclusion is stated here.</span><span data-es>Bonos de obligación general autosuficientes (con impuesto consolidado): <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:12180b59-4932-40a6-8fcc-53ad38bcecf2/original/as/2026-Debt-Management-Policy.pdf" target="_blank" rel="noopener">$371,815,000</a> de capital más $121,750,100 de intereses, $493,565,100 en pagos programados según la tabla de la Política de Gestión de Deuda del año fiscal 2026-27 localizada. Las cifras de capacidad restante de la política tenían etiquetas ambiguas en el extracto, así que aquí no se afirma ninguna conclusión sobre la capacidad.</span></td></tr>
-    <tr><th scope="row">North Las Vegas</th><td><span data-en>Management reported a bond rating elevated to AA- in June 2026.</span><span data-es>La administración reportó una calificación de bonos elevada a AA- en junio de 2026.</span> <span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span> <span data-en>The city&rsquo;s recovery from post-Great-Recession non-investment-grade ratings (Ba2, negative, at the trough, per a city self-history) to AA- is its central fiscal arc. Neither figure comes from a rating-agency release. RTC&rsquo;s fuel-tax bonds were rated <a href="https://rtcsnv.civicweb.net/document/169059/Fiscal%20Year%202025%20Audited%20Financial%20Statements.pdf?handle=0469462E16974A05B1E0C7DF233A7C38" target="_blank" rel="noopener">Aa2 / AA-</a> at June 30, 2025.</span><span data-es>La recuperación de la ciudad, desde las calificaciones sin grado de inversión posteriores a la Gran Recesión (Ba2, negativa, en el punto más bajo, según una historia de la propia ciudad) hasta AA-, es su arco fiscal central. Ninguna de las dos cifras viene de un comunicado de una agencia calificadora. Los bonos del impuesto al combustible de RTC tenían calificación <a href="https://rtcsnv.civicweb.net/document/169059/Fiscal%20Year%202025%20Audited%20Financial%20Statements.pdf?handle=0469462E16974A05B1E0C7DF233A7C38" target="_blank" rel="noopener">Aa2 / AA-</a> al 30 de junio de 2025.</span> <span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span><span data-en>, audited statements.</span><span data-es>, estados auditados.</span></td></tr></tbody>
+    <tbody><tr><th scope="row">Clark County <a class="chip v" href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:12180b59-4932-40a6-8fcc-53ad38bcecf2/original/as/2026-Debt-Management-Policy.pdf" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a></th><td><span data-en>Self-supporting general obligation (consolidated-tax) bonds: <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:12180b59-4932-40a6-8fcc-53ad38bcecf2/original/as/2026-Debt-Management-Policy.pdf" target="_blank" rel="noopener">$371,815,000</a> in principal plus $121,750,100 in interest, $493,565,100 in scheduled requirements in the FY 2026-27 Debt Management Policy table located. The policy&rsquo;s remaining-capacity figures were ambiguously labeled in the excerpt, so no capacity conclusion is stated here.</span><span data-es>Bonos de obligación general autosuficientes (con impuesto consolidado): <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:12180b59-4932-40a6-8fcc-53ad38bcecf2/original/as/2026-Debt-Management-Policy.pdf" target="_blank" rel="noopener">$371,815,000</a> de capital más $121,750,100 de intereses, $493,565,100 en pagos programados según la tabla de la Política de Gestión de Deuda del año fiscal 2026-27 localizada. Las cifras de capacidad restante de la política tenían etiquetas ambiguas en el extracto, así que aquí no se afirma ninguna conclusión sobre la capacidad.</span></td></tr>
+    <tr><th scope="row">North Las Vegas</th><td><span data-en>Management reported a bond rating elevated to AA- in June 2026.</span><span data-es>La administración reportó una calificación de bonos elevada a AA- en junio de 2026.</span> <span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span> <span data-en>The city&rsquo;s recovery from post-Great-Recession non-investment-grade ratings (Ba2, negative, at the trough, per a city self-history) to AA- is its central fiscal arc. Neither figure comes from a rating-agency release. RTC&rsquo;s fuel-tax bonds were rated <a href="https://rtcsnv.civicweb.net/document/169059/Fiscal%20Year%202025%20Audited%20Financial%20Statements.pdf?handle=0469462E16974A05B1E0C7DF233A7C38" target="_blank" rel="noopener">Aa2 / AA-</a> at June 30, 2025.</span><span data-es>La recuperación de la ciudad, desde las calificaciones sin grado de inversión posteriores a la Gran Recesión (Ba2, negativa, en el punto más bajo, según una historia de la propia ciudad) hasta AA-, es su arco fiscal central. Ninguna de las dos cifras viene de un comunicado de una agencia calificadora. Los bonos del impuesto al combustible de RTC tenían calificación <a href="https://rtcsnv.civicweb.net/document/169059/Fiscal%20Year%202025%20Audited%20Financial%20Statements.pdf?handle=0469462E16974A05B1E0C7DF233A7C38" target="_blank" rel="noopener">Aa2 / AA-</a> al 30 de junio de 2025.</span> <a class="chip v" href="https://rtcsnv.civicweb.net/document/169059/Fiscal%20Year%202025%20Audited%20Financial%20Statements.pdf?handle=0469462E16974A05B1E0C7DF233A7C38" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a><span data-en>, audited statements.</span><span data-es>, estados auditados.</span></td></tr></tbody>
   </table></div>
 
   <h3 class="sec" id="spending-contracts"><span data-en>Major contracts and vendors: documented items only</span><span data-es>Contratos y proveedores principales: solo puntos documentados</span></h3>
@@ -2447,10 +2437,10 @@
     <caption class="sr-only"><span data-en>All five, side by side</span><span data-es>Los cinco, lado a lado</span></caption>
     <thead><tr><th scope="col"><span data-en>Government</span><span data-es>Gobierno</span></th><th scope="col"><span data-en>Fiscal year</span><span data-es>Año fiscal</span></th><th scope="col"><span data-en>Headline figure</span><span data-es>Cifra principal</span></th><th scope="col"><span data-en>Step and evidence</span><span data-es>Paso y evidencia</span></th></tr></thead>
     <tbody><tr><th scope="row">North Las Vegas</th><td><span data-en>FY 2026-27 final</span><span data-es>Año fiscal 2026-27 final</span></td><td><span data-en>$1.05B appropriations</span><span data-es>$1.05B en asignaciones</span></td><td><span data-en>Adopted May 20, 2026.</span><span data-es>Adoptado el 20 de mayo de 2026.</span> <span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></td></tr>
-    <tr><th scope="row"><span data-en>Clark County</span><span data-es>Condado de Clark</span></th><td><span data-en><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">FY 2027 final</a></span><span data-es><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">Año fiscal 2027 final</a></span></td><td><span data-en><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10.41B</a> governmental funds, plus $2.89B proprietary funds</span><span data-es><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10.41B</a> en fondos gubernamentales, más $2.89B en fondos empresariales</span></td><td><span data-en>Filed <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">June 1, 2026</a>.</span><span data-es>Presentado el <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">1 de junio de 2026</a>.</span> <span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span></td></tr>
+    <tr><th scope="row"><span data-en>Clark County</span><span data-es>Condado de Clark</span></th><td><span data-en><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">FY 2027 final</a></span><span data-es><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">Año fiscal 2027 final</a></span></td><td><span data-en><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10.41B</a> governmental funds, plus $2.89B proprietary funds</span><span data-es><a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">$10.41B</a> en fondos gubernamentales, más $2.89B en fondos empresariales</span></td><td><span data-en>Filed <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">June 1, 2026</a>.</span><span data-es>Presentado el <a href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener">1 de junio de 2026</a>.</span> <a class="chip v" href="https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:8bdbaf96-b0ee-43e4-a5d9-aef9a0ba6c64/original/as/Introuction-an-Summary-Forms.pdf" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a></td></tr>
     <tr><th scope="row">CCSD</th><td><span data-en><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">FY 2027 final</a></span><span data-es><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">Año fiscal 2027 final</a></span></td><td><span data-en><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">$9.407B</a> resources; $8.561B net authorized spending</span><span data-es><a href="https://resources.finalsite.net/images/v1779831607/ccsdnet/heqnvg3xu3npmukm8igc/Fiscal_Year_2027_Final_Budget_Presentation__PDF_.pdf" target="_blank" rel="noopener">$9.407B</a> en recursos; $8.561B en gasto neto autorizado</span></td><td><span data-en>Adopted <a href="https://ccsd.community.diligentoneplatform.com/document/63572?lastModified=639190571644830000" target="_blank" rel="noopener">May 18, 2026</a>.</span><span data-es>Adoptado el <a href="https://ccsd.community.diligentoneplatform.com/document/63572?lastModified=639190571644830000" target="_blank" rel="noopener">18 de mayo de 2026</a>.</span> <span class="chip c"><span data-en>Corroborated</span><span data-es>Corroborado</span></span></td></tr>
-    <tr><th scope="row"><span data-en>City of Las Vegas</span><span data-es>Ciudad de Las Vegas</span></th><td><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">FY 2026</a></td><td><span data-en><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> all funds, including $594M capital</span><span data-es><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> en todos los fondos, incluidos $594M de capital</span></td><td><span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></td></tr>
-    <tr><th scope="row"><span data-en>Nevada K-12 (state)</span><span data-es>Nevada K-12 (estado)</span></th><td><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">FY26 / FY27</a></td><td><span data-en><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$13,889</a> / $13,963 total support per pupil</span><span data-es><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$13,889</a> / $13,963 de apoyo total por alumno</span></td><td><span data-en>Enacted in <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500</a>.</span><span data-es>Aprobado en <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500</a>.</span> <span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span></td></tr></tbody>
+    <tr><th scope="row"><span data-en>City of Las Vegas</span><span data-es>Ciudad de Las Vegas</span></th><td><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">FY 2026</a></td><td><span data-en><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> all funds, including $594M capital</span><span data-es><a href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener">$2.3B</a> en todos los fondos, incluidos $594M de capital</span></td><td><a class="chip r" href="http://files.lasvegasnevada.gov/planning/2050-Master-Plan/2025AnnualReport.pdf" target="_blank" rel="noopener"><span data-en>Reported</span><span data-es>Reportado</span></a></td></tr>
+    <tr><th scope="row"><span data-en>Nevada K-12 (state)</span><span data-es>Nevada K-12 (estado)</span></th><td><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">FY26 / FY27</a></td><td><span data-en><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$13,889</a> / $13,963 total support per pupil</span><span data-es><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">$13,889</a> / $13,963 de apoyo total por alumno</span></td><td><span data-en>Enacted in <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500</a>.</span><span data-es>Aprobado en <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500</a>.</span> <a class="chip v" href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a></td></tr></tbody>
   </table></div>
   <p class="note"><span data-en>Totals are not directly comparable across governments: each includes different funds and services. The Explorer panels keep each government&rsquo;s own figures together for that reason.</span><span data-es>Los totales no son directamente comparables entre gobiernos: cada uno incluye fondos y servicios diferentes. Los paneles del Explorador mantienen juntas las cifras propias de cada gobierno por esa razón.</span></p>
 </section>
@@ -2592,12 +2582,6 @@
 </footer>
 
 <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-
-<div id="ev-pop" role="tooltip" hidden>
-  <p class="ev-pop-name"><span data-en></span><span data-es></span></p>
-  <p class="ev-pop-def"><span data-en></span><span data-es></span></p>
-  <button type="button" class="goto" data-goto="glossary" data-anchor="glossary-labels"><span data-en>How to read the evidence labels</span><span data-es>Cómo leer las etiquetas de evidencia</span></button>
-</div>
 
 <script>
 (function(){
@@ -2990,7 +2974,6 @@
       return;
     }
     list.forEach(function(h){ srListEl.appendChild(srCard(h.e)); });
-    if(window.__bindEvPills) window.__bindEvPills(srListEl);
     srSyncChips();
   }
   function srCheckRow(name, count, accent, checked, onchg){
@@ -3844,227 +3827,6 @@
     });
   },{rootMargin:'-120px 0px -55% 0px'});
   pairs.forEach(function(p){io.observe(p.target);});
-})();
-</script>
-
-<script>
-(function(){
-  // Evidence label pop-up: one shared pop-up (id ev-pop, static markup above)
-  // bound by class to every evidence chip, plus hover-only binding for the
-  // evidence status pills rendered inside search result cards. Definitions
-  // are the Glossary "How to read the evidence labels" texts, verbatim.
-  var DEFS = {
-    v:{en:'Verified', es:'Verificado',
-       den:'Read in a primary record: an official government page, enacted bill text, adopted budget, audit, or ethics record.',
-       des:'Leído en un registro primario: una página oficial del gobierno, el texto de un proyecto aprobado, un presupuesto adoptado, una auditoría o un registro de ética.'},
-    c:{en:'Corroborated', es:'Corroborado',
-       den:'Two or more independent credible sources agree, or a credible source directly cites the underlying filing.',
-       des:'Dos o más fuentes creíbles e independientes coinciden, o una fuente creíble cita directamente el documento de base.'},
-    r:{en:'Reported', es:'Reportado',
-       den:'One credible source; not independently re-checked against the underlying record.',
-       des:'Una fuente creíble; no se revisó de forma independiente contra el registro de base.'},
-    a:{en:'Alleged', es:'Alegado',
-       den:'A complaint, lawsuit, campaign, or advocacy claim. Never an established fact.',
-       des:'Una queja, una demanda, una afirmación de campaña o de defensa de una causa. Nunca un hecho establecido.'},
-    u:{en:'Unable to Verify', es:'No se pudo verificar',
-       den:'The document that would settle the question was not found, and the site says which document that is.',
-       des:'El documento que resolvería la pregunta no se encontró, y el sitio dice cuál es ese documento.'}
-  };
-  var TEXT2KEY = {
-    'Verified':'v', 'Verificado':'v',
-    'Corroborated':'c', 'Corroborado':'c',
-    'Reported':'r', 'Reportado':'r',
-    'Alleged':'a', 'Alegado':'a',
-    'Unable to Verify':'u', 'No se pudo verificar':'u',
-    'Unverified':'u', 'Unverified reconciliation':'u', 'Conciliación sin verificar':'u'
-  };
-  var pop = document.getElementById('ev-pop');
-  if(!pop) return;
-  var nEn = pop.querySelector('.ev-pop-name span[data-en]');
-  var nEs = pop.querySelector('.ev-pop-name span[data-es]');
-  var dEn = pop.querySelector('.ev-pop-def span[data-en]');
-  var dEs = pop.querySelector('.ev-pop-def span[data-es]');
-  var anchor = null, openTime = 0, closeTimer = null;
-  var popHover = false, anchorHover = false;
-
-  function cancelClose(){ if(closeTimer){ clearTimeout(closeTimer); closeTimer = null; } }
-  function setExpanded(el, val){ if(el && el.__evStatic) el.setAttribute('aria-expanded', val ? 'true' : 'false'); }
-  function fill(key, el){
-    var d = DEFS[key]; if(!d) return;
-    // Title: the anchor's own visible label, not the canonical definition
-    // name, so a chip reading "Unverified" opens a pop-up titled
-    // "Unverified" while keeping the Unable to Verify definition below.
-    // The definition paragraph stays keyed by chip class, unchanged.
-    var nameEn = d.en, nameEs = d.es;
-    var aEn = null, aEs = null;
-    if(el && el.querySelector){
-      var spEn = el.querySelector('span[data-en]');
-      var spEs = el.querySelector('span[data-es]');
-      if(spEn) aEn = (spEn.textContent || '').trim();
-      if(spEs) aEs = (spEs.textContent || '').trim();
-    }
-    if(aEn) nameEn = aEn;
-    if(aEs) nameEs = aEs;
-    if(!aEn && !aEs && el){
-      // Search pills carry plain text in the active language only.
-      var t = (el.textContent || '').trim();
-      if(t){
-        if(document.documentElement.classList.contains('lang-es')) nameEs = t;
-        else nameEn = t;
-      }
-    }
-    if(nEn) nEn.textContent = nameEn;
-    if(nEs) nEs.textContent = nameEs;
-    if(dEn) dEn.textContent = d.den;
-    if(dEs) dEs.textContent = d.des;
-  }
-  function position(){
-    if(!anchor || pop.hidden) return;
-    var r = anchor.getBoundingClientRect();
-    var pw = pop.offsetWidth, ph = pop.offsetHeight;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var left = r.left + (r.width / 2) - (pw / 2);
-    left = Math.max(8, Math.min(left, vw - pw - 8));
-    var top = r.top - ph - 8;
-    if(top < 8){
-      top = r.bottom + 8;
-      if(top + ph > vh - 8) top = Math.max(8, vh - ph - 8);
-    }
-    pop.style.left = left + 'px';
-    pop.style.top = top + 'px';
-  }
-  function openFor(el, key){
-    if(!DEFS[key]) return;
-    cancelClose();
-    if(anchor === el && !pop.hidden){ position(); return; }
-    if(anchor && anchor !== el) setExpanded(anchor, false);
-    anchor = el;
-    fill(key, el);
-    pop.hidden = false;
-    pop.style.visibility = 'hidden';
-    position();
-    pop.style.visibility = '';
-    setExpanded(el, true);
-    openTime = Date.now();
-  }
-  function closePop(){
-    cancelClose();
-    if(anchor) setExpanded(anchor, false);
-    anchor = null;
-    popHover = false; anchorHover = false;
-    pop.hidden = true;
-  }
-  window.__closeEvPop = closePop;
-  function scheduleClose(){
-    cancelClose();
-    closeTimer = setTimeout(function(){
-      if(popHover || anchorHover) return;
-      var ae = document.activeElement;
-      if(ae && pop.contains(ae)) return;
-      if(ae && ae === anchor) return;
-      closePop();
-    }, 220);
-  }
-
-  // Pop-up self: moving into it (mouse or focus) keeps it open.
-  pop.addEventListener('mouseenter', function(){ popHover = true; cancelClose(); });
-  pop.addEventListener('mouseleave', function(){ popHover = false; scheduleClose(); });
-  pop.addEventListener('focusout', function(){
-    setTimeout(function(){
-      var ae = document.activeElement;
-      if(ae && pop.contains(ae)) return;
-      if(ae && ae === anchor) return;
-      closePop();
-    }, 0);
-  });
-  var gotoBtn = pop.querySelector('.goto');
-  if(gotoBtn) gotoBtn.addEventListener('click', function(){ closePop(); });
-
-  // Static evidence chips: hover, keyboard focus and click/tap (toggle).
-  function chipKey(el){
-    if(el.classList.contains('v')) return 'v';
-    if(el.classList.contains('c')) return 'c';
-    if(el.classList.contains('r')) return 'r';
-    if(el.classList.contains('a')) return 'a';
-    if(el.classList.contains('u')) return 'u';
-    return null;
-  }
-  document.querySelectorAll('.chip.v, .chip.c, .chip.r, .chip.a, .chip.u').forEach(function(el){
-    var key = chipKey(el); if(!key) return;
-    el.__evStatic = true;
-    el.setAttribute('tabindex', '0');
-    el.setAttribute('role', 'button');
-    el.setAttribute('aria-haspopup', 'true');
-    el.setAttribute('aria-expanded', 'false');
-    el.setAttribute('aria-controls', 'ev-pop');
-    el.addEventListener('mouseenter', function(){ anchorHover = true; openFor(el, key); });
-    el.addEventListener('mouseleave', function(){ anchorHover = false; scheduleClose(); });
-    el.addEventListener('focus', function(){ openFor(el, key); });
-    el.addEventListener('focusout', function(){
-      setTimeout(function(){
-        var ae = document.activeElement;
-        if(ae && pop.contains(ae)) return;
-        if(ae === el) return;
-        if(anchor === el) closePop();
-      }, 0);
-    });
-    el.addEventListener('click', function(){
-      if(anchor === el && !pop.hidden){
-        if(Date.now() - openTime > 400) closePop();
-      } else {
-        openFor(el, key);
-      }
-    });
-  });
-
-  // Search result pills: hover only. The pill sits inside the card button,
-  // so its click keeps belonging to the card and it takes no focus.
-  function bindPill(el){
-    if(el.__evBound) return;
-    var key = TEXT2KEY[(el.textContent || '').trim()];
-    if(!key) return;
-    el.__evBound = true;
-    el.addEventListener('mouseenter', function(){ anchorHover = true; openFor(el, key); });
-    el.addEventListener('mouseleave', function(){ anchorHover = false; scheduleClose(); });
-  }
-  function bindPills(root){
-    (root || document).querySelectorAll('.sr-status').forEach(bindPill);
-  }
-  window.__bindEvPills = bindPills;
-  var resultsBox = document.getElementById('siteResults');
-  if(resultsBox && window.MutationObserver){
-    new MutationObserver(function(){ bindPills(resultsBox); }).observe(resultsBox, {childList:true, subtree:true});
-  }
-
-  // Global closes: outside click/tap, Escape (focus returns to the chip),
-  // view switches and language toggles. Reposition on scroll and resize.
-  document.addEventListener('click', function(ev){
-    if(pop.hidden) return;
-    var t = ev.target;
-    if(t && pop.contains(t)) return;
-    if(t && t.closest && t.closest('.chip.v, .chip.c, .chip.r, .chip.a, .chip.u')) return;
-    closePop();
-  });
-  document.addEventListener('keydown', function(ev){
-    if(ev.key === 'Escape' && !pop.hidden){
-      var a = anchor;
-      closePop();
-      if(a && a.__evStatic && a.focus) a.focus();
-    }
-  });
-  window.addEventListener('resize', position);
-  window.addEventListener('scroll', position, true);
-  if(window.__showPage){
-    var origShow = window.__showPage;
-    window.__showPage = function(){ closePop(); return origShow.apply(this, arguments); };
-  }
-  if(window.__setLang){
-    var origLang = window.__setLang;
-    window.__setLang = function(){ closePop(); return origLang.apply(this, arguments); };
-  }
-  document.querySelectorAll('[data-lang-set]').forEach(function(b){
-    b.addEventListener('click', function(){ closePop(); });
-  });
 })();
 </script>
 </body>

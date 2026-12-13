@@ -378,6 +378,7 @@
   /* Filter summary + bottom sheet (mobile filter pattern) */
   .filter-summary{display:none}
   .sheet-head{display:none}
+  .sheet-foot{display:none}
   .sheet-backdrop{position:fixed;inset:0;background:rgba(8,14,24,.5);z-index:94}
   body.sheet-open{overflow:hidden}
   .fs-edit{border:1px solid var(--nevada-navy);background:var(--surface);color:var(--nevada-navy);font:inherit;font-weight:700;font-size:.9rem;border-radius:999px;padding:7px 16px;cursor:pointer;min-height:2.75rem;margin-left:auto;flex:none}
@@ -407,12 +408,19 @@
     .fs-chip{display:inline-flex;align-items:center;gap:2px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding-left:12px;font-size:.88rem;font-weight:600}
     .fs-chip .fs-x{border:none;background:transparent;color:var(--ink2);font:inherit;font-size:1.1rem;line-height:1;min-width:2.75rem;min-height:2.75rem;padding:0 6px;cursor:pointer;border-radius:999px}
     /* Filter editor becomes an iOS-style bottom sheet */
-    .filter-editor{position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--surface);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -12px 34px rgba(10,20,40,.3);padding:6px 16px calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow-y:auto;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+    .filter-editor{position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--surface);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -12px 34px rgba(10,20,40,.3);padding:6px 16px 0;max-height:80vh;overflow-y:auto;transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s}
     .filter-editor.open{transform:none;visibility:visible}
     .sheet-head{display:flex;align-items:center;justify-content:space-between;position:relative;padding:14px 0 8px}
     .sheet-grip{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:42px;height:5px;border-radius:99px;background:var(--line)}
     .sheet-title{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:1.1rem}
-    .sheet-done{border:1px solid var(--nevada-navy);background:var(--surface);color:var(--nevada-navy);font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;padding:6px 18px;cursor:pointer;min-height:2.75rem}
+    .filter-editor h3.p6h{margin:20px 0 8px !important;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+    .filter-editor h3.p6h:first-of-type{margin-top:10px !important}
+    .filter-editor .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+    .filter-editor .filters button{width:100%;min-height:48px;height:100%;padding:8px 10px;font-size:.95rem;line-height:1.25;white-space:normal;text-align:center;border-radius:999px}
+    .filter-editor #promiseStatusFilters{grid-template-columns:1fr}
+    .filter-editor #promiseStatusFilters button{text-align:left;padding-left:16px}
+    .sheet-foot{display:block;position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);margin-top:12px;padding:12px 0 calc(14px + env(safe-area-inset-bottom))}
+    .sheet-done{display:block;width:100%;min-height:48px;background:var(--nevada-navy);color:#fff;border:1px solid var(--nevada-navy);border-color:var(--nevada-navy);font:inherit;font-size:1rem;font-weight:700;border-radius:999px;padding:12px 18px;cursor:pointer}
     .sheet-done:hover{background:var(--nevada-navy);color:#fff}
       }
   /* Single column: card grids stack instead of squeezing */
@@ -1363,7 +1371,7 @@
     <button type="button" class="fs-edit" data-sheet="peopleEditor"><span data-en>Edit filters</span><span data-es>Editar filtros</span></button>
   </div>
   <div class="filter-editor" id="peopleEditor">
-    <div class="sheet-head"><span class="sheet-grip" aria-hidden="true"></span><span class="sheet-title"><span data-en>Filters</span><span data-es>Filtros</span></span><button type="button" class="sheet-done"><span data-en>Done</span><span data-es>Listo</span></button></div>
+    <div class="sheet-head"><span class="sheet-grip" aria-hidden="true"></span><span class="sheet-title"><span data-en>Filters</span><span data-es>Filtros</span></span></div>
   <div class="filters" id="peopleFilters">
     <button data-filter="all" class="active"><span data-en>Everyone</span><span data-es>Todos</span></button>
     <button data-filter="nlv"><span data-en>North Las Vegas</span><span data-es>North Las Vegas</span></button>
@@ -1371,6 +1379,7 @@
     <button data-filter="state"><span data-en>State</span><span data-es>Estado</span></button>
     <button data-filter="federal"><span data-en>Federal</span><span data-es>Federal</span></button>
   </div>
+    <div class="sheet-foot"><button type="button" class="sheet-done"><span data-en>Done</span><span data-es>Listo</span></button></div>
   </div>
 
     <div class="people-search">
@@ -2299,7 +2308,7 @@
     <button type="button" class="fs-edit" data-sheet="promiseEditor"><span data-en>Edit filters</span><span data-es>Editar filtros</span></button>
   </div>
   <div class="filter-editor" id="promiseEditor">
-    <div class="sheet-head"><span class="sheet-grip" aria-hidden="true"></span><span class="sheet-title"><span data-en>Filters</span><span data-es>Filtros</span></span><button type="button" class="sheet-done"><span data-en>Done</span><span data-es>Listo</span></button></div>
+    <div class="sheet-head"><span class="sheet-grip" aria-hidden="true"></span><span class="sheet-title"><span data-en>Filters</span><span data-es>Filtros</span></span></div>
   <h3 class="p6h" style="margin-bottom:6px"><span data-en>Filter by official</span><span data-es>Filtrar por funcionario</span></h3>
   <div class="filters" id="promiseOfficialFilters">
     <button data-ofilter="all" class="active"><span data-en>Everyone</span><span data-es>Todos</span></button>
@@ -2331,6 +2340,7 @@
     <button data-sfilter="Not Completed" data-sfilter-es="No cumplida"><span data-en>Not Completed</span><span data-es>No cumplida</span></button>
     <button data-sfilter="Awaiting filings: cannot be tested yet" data-sfilter-es="En espera de los informes: aún no se puede comprobar"><span data-en>Awaiting filings: cannot be tested yet</span><span data-es>En espera de los informes: aún no se puede comprobar</span></button>
   </div>
+    <div class="sheet-foot"><button type="button" class="sheet-done"><span data-en>Done</span><span data-es>Listo</span></button></div>
   </div>
   <div class="promise-search" id="promises-find">
     <label for="promiseSearch"><span data-en>Find a promise</span><span data-es>Buscar una promesa</span></label>

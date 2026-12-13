@@ -80,7 +80,7 @@
   .page{display:none}
   .page.active{display:block}
   .page h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 6px;line-height:1.15}
-  .page .lede{color:var(--ink2);max-width:780px;margin:0 0 20px;font-size:1.02rem}
+  .page .lede{color:var(--ink2);max-width:65ch;margin:0 0 20px;font-size:1.02rem}
   h3.sec{font-size:1.25rem;margin:30px 0 10px;border-bottom:2px solid var(--desert-gold);padding-bottom:5px}
   h4{margin:16px 0 6px;font-size:1rem}
 
@@ -140,6 +140,10 @@
   .chip.u{background:var(--graybg);color:var(--gray)}
   .chip.status{background:var(--surface2);color:var(--charcoal);text-transform:none;letter-spacing:0;font-size:.85rem;white-space:normal;line-height:1.35}
   a.chip{text-decoration:none}
+  /* Linked evidence chips: gold underline plus a CSS trailing arrow, so the 54 source links read as links at rest */
+  a.chip{text-decoration:underline;text-decoration-color:var(--desert-gold);text-underline-offset:2px}
+  a.chip::after{content:"↗";color:var(--desert-gold);font-size:.72em;margin-left:3px}
+  a.chip:focus-visible{text-decoration:underline;text-decoration-color:var(--desert-gold);text-underline-offset:2px}
 
   table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.92rem}
   th{background:var(--nevada-navy);color:#fff;text-align:left;padding:9px 12px;font-size:.82rem;letter-spacing:.03em}
@@ -148,6 +152,17 @@
   tbody th[scope="row"]{background:transparent;color:inherit;font-size:inherit;letter-spacing:normal;font-weight:600;text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
   .tblwrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);margin:0 0 18px}
   .tblwrap table{border:none;box-shadow:none;margin:0}
+  /* Desktop table craft: applies only where tables render as real tables (the stacked
+     rendering runs to 760px, so this starts at 761px). overflow:clip keeps the wrappers
+     and tables from becoming scroll containers, which is what lets the header cells
+     stick to the viewport directly under the sticky category nav. */
+  @media (min-width:761px){
+    .tblwrap,.vs-wrap{overflow-x:clip}
+    table{overflow:clip}
+    th,td{font-variant-numeric:tabular-nums}
+    thead th{position:sticky;top:59px;z-index:3}
+    #elections-results + .tblwrap th:nth-child(3),#elections-results + .tblwrap td:nth-child(3),#elections-results + .tblwrap th:nth-child(5),#elections-results + .tblwrap td:nth-child(5),#money-nlv + .tblwrap th:nth-child(2),#money-nlv + .tblwrap td:nth-child(2),#money-nlv + .tblwrap th:nth-child(3),#money-nlv + .tblwrap td:nth-child(3),#spending-contracts + .tblwrap th:nth-child(3),#spending-contracts + .tblwrap td:nth-child(3){text-align:right}
+  }
 
   .bar-row{display:grid;grid-template-columns:minmax(120px,220px) 1fr 74px;gap:10px;align-items:center;margin:7px 0;font-size:.9rem}
   .bar-track{background:var(--surface2);border-radius:6px;height:20px;overflow:hidden}
@@ -231,6 +246,10 @@
   #siteSearch{width:100%;padding:11px 14px;border:2px solid var(--nevada-navy);border-radius:12px;font:inherit;font-size:1rem;background:var(--nevada-cream);color:var(--charcoal)}
   .search-row{display:flex;gap:8px;align-items:stretch}
   .search-row #siteSearch{flex:1 1 auto;width:auto;min-width:0}
+  /* Desktop: cap the site search at a working width, left-aligned with the content edge */
+  @media (min-width:701px){
+    #siteSearch{max-width:600px}
+  }
   .results{position:absolute;left:24px;right:24px;top:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(10,20,40,.22);max-height:78vh;overflow:hidden;display:none}
   .results.open{display:flex;flex-direction:column}
   .results .r{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer;font:inherit;color:var(--charcoal);align-items:flex-start;min-height:2.75rem}
@@ -773,13 +792,13 @@
   /* ============ V5 Phase 6 (part 3): Proposal 7 jump bars (phone widths, five longest views) ============ */
   .totop{display:none}
   @media (max-width:700px){
-  #page-voting .section-index,#page-glossary .section-index,#page-elections .section-index,#page-session .section-index,#page-archive .section-index{position:sticky;top:59px;z-index:60;background:var(--nevada-navy);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:6px 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  #page-voting .section-index::-webkit-scrollbar,#page-glossary .section-index::-webkit-scrollbar,#page-elections .section-index::-webkit-scrollbar,#page-session .section-index::-webkit-scrollbar,#page-archive .section-index::-webkit-scrollbar{display:none}
-  #page-voting .section-index a,#page-glossary .section-index a,#page-elections .section-index a,#page-session .section-index a,#page-archive .section-index a{color:#fff;background:transparent;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;text-decoration:none}
-  #page-voting .section-index a.on,#page-glossary .section-index a.on,#page-elections .section-index a.on,#page-session .section-index a.on,#page-archive .section-index a.on{background:#C9A961;color:#0B2D5B;font-weight:700}
-  #page-voting [id],#page-glossary [id],#page-elections [id],#page-session [id],#page-archive [id]{scroll-margin-top:125px}
-  #page-voting .totop,#page-glossary .totop,#page-elections .totop,#page-session .totop,#page-archive .totop{display:block;text-align:right;font-size:.85rem;margin:16px 0 0}
-  #page-voting,#page-glossary,#page-elections,#page-session,#page-archive{scroll-margin-top:59px}
+  #page-voting .section-index,#page-glossary .section-index,#page-elections .section-index,#page-session .section-index,#page-investigations .section-index{position:sticky;top:59px;z-index:60;background:var(--nevada-navy);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:6px 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #page-voting .section-index::-webkit-scrollbar,#page-glossary .section-index::-webkit-scrollbar,#page-elections .section-index::-webkit-scrollbar,#page-session .section-index::-webkit-scrollbar,#page-investigations .section-index::-webkit-scrollbar{display:none}
+  #page-voting .section-index a,#page-glossary .section-index a,#page-elections .section-index a,#page-session .section-index a,#page-investigations .section-index a{color:#fff;background:transparent;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;text-decoration:none}
+  #page-voting .section-index a.on,#page-glossary .section-index a.on,#page-elections .section-index a.on,#page-session .section-index a.on,#page-investigations .section-index a.on{background:#C9A961;color:#0B2D5B;font-weight:700}
+  #page-voting [id],#page-glossary [id],#page-elections [id],#page-session [id],#page-investigations [id]{scroll-margin-top:125px}
+  #page-voting .totop,#page-glossary .totop,#page-elections .totop,#page-session .totop,#page-investigations .totop{display:block;text-align:right;font-size:.85rem;margin:16px 0 0}
+  #page-voting,#page-glossary,#page-elections,#page-session,#page-investigations{scroll-margin-top:59px}
   }
   /* V6-B: Voting compartment bands */
   .vband{font-family:var(--font-heading);font-weight:700}
@@ -1625,6 +1644,20 @@
   </nav>
 
   <div class="case-col">
+    <nav class="section-index" aria-label="Section index: Investigations" data-al-en="Section index: Investigations" data-al-es="Índice de la sección: Investigaciones">
+      <a href="#case-1"><span data-en>1. The Juden self-contract</span><span data-es>1. El autocontrato de Juden</span></a>
+      <a href="#case-2"><span data-en>2. CCSD procurement audit</span><span data-es>2. Auditoría de compras de CCSD</span></a>
+      <a href="#case-3"><span data-en>3. Colorado River lawsuit</span><span data-es>3. Demanda del río Colorado</span></a>
+      <a href="#case-4"><span data-en>4. Water excessive-use charge lawsuit</span><span data-es>4. Demanda por el cargo de uso excesivo de agua</span></a>
+      <a href="#case-5"><span data-en>5. Badlands</span><span data-es>5. Badlands</span></a>
+      <a href="#case-6"><span data-en>6. Athletics stadium referendum</span><span data-es>6. Referéndum del estadio de los Athletics</span></a>
+      <a href="#case-7"><span data-en>7. No internal audit office in North Las Vegas</span><span data-es>7. Sin oficina de auditoría interna en North Las Vegas</span></a>
+      <a href="#case-8"><span data-en>8. Windsor Park shortfall</span><span data-es>8. Déficit de Windsor Park</span></a>
+      <a href="#case-9"><span data-en>9. The audit that came out clean</span><span data-es>9. La auditoría que salió limpia</span></a>
+      <a href="#case-10"><span data-en>10. Governor-elect Ford&rsquo;s sponsored travel</span><span data-es>10. Los viajes patrocinados del gobernador electo Ford</span></a>
+      <a href="#case-11"><span data-en>11. The Lombardo badge case</span><span data-es>11. El caso de la placa de Lombardo</span></a>
+      <a href="#case-not-found"><span data-en>What was not found</span><span data-es>Lo que no se encontró</span></a>
+    </nav>
     <div class="card" id="case-1"><h3><span data-en>1. The Juden self-contract · Substantiated by finding (one count)</span><span data-es>1. El autocontrato de Juden · Confirmado por una conclusión (un cargo)</span></h3><p><span data-en>While Ryann Juden was still North Las Vegas&rsquo;s city manager, he incorporated his own consulting company (January 5, 2024), then negotiated a deal for that company, Edge Strategies, to be paid $630,000 over three years to consult for the very city he was leaving. The council approved it inside a consent agenda, a bundle passed in one vote with no separate discussion. Councilman Black said he had been briefed and defended the arrangement; Councilman Cherchio said he had not realized it was in the bundle until after voting.</span><span data-es>Mientras Ryann Juden todavía era el administrador municipal de North Las Vegas, registró su propia empresa de consultoría (5 de enero de 2024) y luego negoció un acuerdo para que esa empresa, Edge Strategies, recibiera $630,000 durante tres años por asesorar a la misma ciudad que él estaba dejando. El concejo lo aprobó dentro de una agenda de consentimiento, un paquete aprobado en una sola votación sin discusión por separado. El concejal Black dijo que había sido informado y defendió el arreglo; el concejal Cherchio dijo que no se había dado cuenta de que estaba en el paquete hasta después de votar.</span></p><p><span data-en>Nevada&rsquo;s post-employment rule bars exactly this: using your government job to set up your next paid job with the same government. On June 18, 2025, the Ethics Commission accepted <a href="https://prod.ethics.nv.gov/uploadedFiles/ethicsnvgov/content/Resources/Annual_Reports/2025" target="_blank" rel="noopener">a stipulated agreement (Case No. 24-148C)</a> finding a <strong>non-willful violation</strong> of that rule. All other allegations were dismissed by a review panel. The contract was declared voidable, meaning the city may cancel it.</span><span data-es>La regla de empleo posterior de Nevada prohíbe exactamente esto: usar su empleo de gobierno para preparar su próximo empleo pagado con el mismo gobierno. El 18 de junio de 2025, la Comisión de Ética aceptó <a href="https://prod.ethics.nv.gov/uploadedFiles/ethicsnvgov/content/Resources/Annual_Reports/2025" target="_blank" rel="noopener">un acuerdo estipulado (Caso No. 24-148C)</a> que concluyó una <strong>violación no intencional</strong> de esa regla. Todas las demás alegaciones fueron desestimadas por un panel de revisión. El contrato fue declarado anulable, lo que significa que la ciudad puede cancelarlo.</span></p><p style="margin-bottom:0"><span data-en><strong>Still unknown:</strong> whether the city voided, renegotiated, or paid the contract in full, and how much was actually paid. That is an open records question, not a finding of loss.</span><span data-es><strong>Todavía no se sabe:</strong> si la ciudad anuló, renegoció o pagó el contrato por completo, y cuánto se pagó en realidad. Es una pregunta de registros abiertos, no una conclusión de pérdida.</span></p></div>
 
     <div class="card" id="case-2"><h3><span data-en>2. CCSD procurement audit · Substantiated by audit</span><span data-es>2. Auditoría de compras de CCSD · Confirmado por auditoría</span></h3><p><span data-en>State auditors (Legislative Auditor, <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">LA26-12, Aug. 20, 2026</a>) sampled 124 contracts and more than $36M in payments. The problem found was paperwork and controls, not proven theft: in <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">28 of 41 noncompetitive contracts tested at CCSD and Washoe County combined</a>, the file lacked the required written justification. The audit also found <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">general statutory compliance overall</a>, and CCSD accepted its 20 applicable recommendations.</span><span data-es>Los auditores estatales (Auditor Legislativo, <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">LA26-12, 20 de ago. de 2026</a>) revisaron una muestra de 124 contratos y más de $36M en pagos. El problema encontrado fue de documentos y controles, no un robo comprobado: en <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">28 de 41 contratos sin licitación competitiva revisados en CCSD y el Condado de Washoe en conjunto</a>, el expediente estaba sin la justificación escrita requerida. La auditoría también encontró <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">un cumplimiento general de la ley en conjunto</a>, y CCSD aceptó sus 20 recomendaciones aplicables.</span></p><p style="margin-bottom:0"><span data-en>In a charter-school sample, all five schools&rsquo; FY 2023 reports from their outside management companies (EMOs) were inaccurate or incomplete, with <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">$1.892 million in operator and affiliate payments omitted</a>. One school sent <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">92% of sampled funds</a> to its operator. Corrective-action plans came due <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">November 17, 2026</a>. The next milestone is the six-month status report due <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">May 17, 2027</a>. Separately, CCSD&rsquo;s independent fiscal 2026 financial audit, presented to the board on November 12, 2026, reported four findings of its own, including substitute teachers not enrolled in the state retirement system as a 2023 law required (<a href="https://ccsd.community.diligentoneplatform.com/document/37fdcd65-016e-419c-8cdf-628c84731185/" target="_blank" rel="noopener">about $48 million in missed contributions over three years</a>, as estimated in the meeting summary) and a material weakness in technology vendor review controls; the board approved the district&rsquo;s responses and corrective steps.</span><span data-es>En una muestra de escuelas chárter, los informes FY 2023 de las cinco escuelas, preparados por sus empresas externas de gestión (EMO), fueron inexactos o incompletos, con <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">$1.892 millones en pagos a operadores y afiliados omitidos</a>. Una escuela envió <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">el 92% de los fondos de la muestra</a> a su operador. Los planes de acción correctiva vencieron <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">el 17 de noviembre de 2026</a>. El siguiente hito es el informe de estado de seis meses, con vencimiento <a href="https://www.leg.state.nv.us/App/InterimCommittee/REL/Document/34393" target="_blank" rel="noopener">el 17 de mayo de 2027</a>. Por separado, la auditoría financiera independiente de CCSD del año fiscal 2026, presentada a la junta el 12 de noviembre de 2026, reportó cuatro conclusiones propias, incluidos maestros sustitutos no inscritos en el sistema estatal de jubilación como exigía una ley de 2023 (<a href="https://ccsd.community.diligentoneplatform.com/document/37fdcd65-016e-419c-8cdf-628c84731185/" target="_blank" rel="noopener">cerca de $48 millones en contribuciones no hechas durante tres años</a>, según la estimación del resumen de la reunión) y una debilidad importante en los controles de revisión de proveedores de tecnología; la junta aprobó las respuestas y las medidas correctivas del distrito.</span> <span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></p></div>
@@ -3805,7 +3838,7 @@
 </script>
 <script>
 (function(){
-  var views=['page-voting','page-glossary','page-elections','page-session','page-archive'];
+  var views=['page-voting','page-glossary','page-elections','page-session','page-investigations'];
   var pairs=[];
   views.forEach(function(v){
     var sec=document.getElementById(v); if(!sec) return;

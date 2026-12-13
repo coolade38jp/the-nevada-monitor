@@ -805,6 +805,32 @@
   @media print{.vband{break-after:avoid}}
   /* V6-C: view-kind suffixes in category dropdown items */
   button.cat-item .kind{margin-left:auto;padding-left:12px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+  /* Design Phase 2, item 6: print completion */
+  @media print{
+  .goto{display:none !important}
+  #page-investigations .case-index{display:none !important}
+  #page-meetings details.expl>:not(summary),#page-investigations details.expl>:not(summary){display:block !important}
+  #page-meetings details.expl summary::-webkit-details-marker,#page-investigations details.expl summary::-webkit-details-marker{display:none}
+  #page-session h3.sec ~ h3.sec{break-before:page}
+  #page-session .card{break-inside:avoid}
+  #page-meetings a[href^="http"]::after,#page-investigations a[href^="http"]::after{content:" (" attr(href) ")";font-size:.78em;color:#555;word-break:break-all}
+}
+  /* ============ Design Phase 2 (Dec 13, 2026 design audit, item 8): 44px hit
+     area on card-pinned and table linked chips; visual height unchanged ============ */
+  .stat a.chip::before,.hero-content>a.chip::before,td a.chip::before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
+  td a.chip{position:relative}
+  /* ============ Design Phase 2 (Dec 13, 2026 design audit, item 9): homepage
+     masthead diet at wide widths, mirroring the short-viewport shrink ============ */
+  @media (min-width:1440px){
+    body.is-home .masthead-inner{min-height:0;padding-top:8px;padding-bottom:8px;gap:0}
+    body.is-home .hero-image{height:240px;max-height:240px}
+  }
+  /* ============ Design Phase 2 (Dec 13, 2026 design audit, item 10):
+     two-column register summaries at 1100px and wider ============ */
+  @media screen and (min-width:1100px){
+    #peopleGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+    #promiseGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+  }
   </style>
 </head>
 <body>
@@ -1084,7 +1110,7 @@
 <section class="page active" id="page-home">
   <div class="featured-grid">
     <article class="hero-story">
-      <img class="hero-image" src="assets/government-building-hero.webp" alt="Conceptual editorial illustration of a domed government building. Illustration, not a photograph of the Nevada State Capitol." data-alt-en="Conceptual editorial illustration of a domed government building. Illustration, not a photograph of the Nevada State Capitol." data-alt-es="Ilustración editorial conceptual de un edificio de gobierno con cúpula. Ilustración, no una fotografía del Capitolio estatal de Nevada." fetchpriority="high" />
+      <picture><source media="(max-width:760px)" srcset="assets/government-building-hero-800.webp" /><img class="hero-image" src="assets/government-building-hero.webp" alt="Conceptual editorial illustration of a domed government building. Illustration, not a photograph of the Nevada State Capitol." data-alt-en="Conceptual editorial illustration of a domed government building. Illustration, not a photograph of the Nevada State Capitol." data-alt-es="Ilustración editorial conceptual de un edificio de gobierno con cúpula. Ilustración, no una fotografía del Capitolio estatal de Nevada." fetchpriority="high" /></picture>
       <div class="hero-content">
         <span class="category-label"><span data-en>Investigation</span><span data-es>Investigación</span></span> <span class="chip c"><span data-en>Corroborated</span><span data-es>Corroborado</span></span>
         <h2><span data-en>Governor-elect Ford&rsquo;s sponsored travel: resolved by stipulated agreement (three counts)</span><span data-es>Los viajes patrocinados del gobernador electo Ford: resueltos por acuerdo estipulado (tres cargos)</span></h2>
@@ -1133,7 +1159,7 @@
     <div class="stat"><div class="num">$286M</div><div class="lbl"><span data-en>Net cost to Las Vegas taxpayers of the Badlands settlement</span><span data-es>Costo neto para los contribuyentes de Las Vegas del acuerdo de Badlands</span> <a class="chip v" href="https://www.lasvegasnevada.gov/News/Blog/Detail/badlands-settlement-payment-structure" target="_blank" rel="noopener"><span data-en>Verified</span><span data-es>Verificado</span></a></div></div>
   </div>
 
-  <figure class="page-banner"><img src="assets/las-vegas-skyline-hero.webp" alt="Conceptual editorial illustration of the Las Vegas skyline at dusk with the Strat tower and Nevada mountains" data-alt-en="Conceptual editorial illustration of the Las Vegas skyline at dusk with the Strat tower and Nevada mountains" data-alt-es="Ilustración editorial conceptual del horizonte de Las Vegas al anochecer, con la torre Strat y las montañas de Nevada" loading="lazy" /><figcaption><span data-en>Conceptual editorial illustration: the Las Vegas skyline at dusk. Artwork in The Nevada Monitor brand style, not a photograph, and not presented as documentary evidence.</span><span data-es>Ilustración editorial conceptual: el horizonte de Las Vegas al anochecer. Obra de arte con el estilo de marca de The Nevada Monitor, no es una fotografía y no se presenta como evidencia documental.</span></figcaption></figure>
+  <figure class="page-banner"><picture><source media="(max-width:760px)" srcset="assets/las-vegas-skyline-hero-800.webp" /><img src="assets/las-vegas-skyline-hero.webp" alt="Conceptual editorial illustration of the Las Vegas skyline at dusk with the Strat tower and Nevada mountains" data-alt-en="Conceptual editorial illustration of the Las Vegas skyline at dusk with the Strat tower and Nevada mountains" data-alt-es="Ilustración editorial conceptual del horizonte de Las Vegas al anochecer, con la torre Strat y las montañas de Nevada" loading="lazy" /></picture><figcaption><span data-en>Conceptual editorial illustration: the Las Vegas skyline at dusk. Artwork in The Nevada Monitor brand style, not a photograph, and not presented as documentary evidence.</span><span data-es>Ilustración editorial conceptual: el horizonte de Las Vegas al anochecer. Obra de arte con el estilo de marca de The Nevada Monitor, no es una fotografía y no se presenta como evidencia documental.</span></figcaption></figure>
 
   <h3 class="sec" id="about"><span data-en>About The Nevada Monitor</span><span data-es>Acerca de The Nevada Monitor</span></h3>
   <div class="card">
@@ -1619,7 +1645,7 @@
 <section class="page" id="page-investigations">
   <h2><span data-en>Investigations and controversies</span><span data-es>Investigaciones y controversias</span></h2>
   <p class="lede"><span data-en>Every case where a government body, auditor, court, or ethics panel formally looked at whether something went wrong, labeled so you can tell an allegation from a finding.</span><span data-es>Cada caso en el que un órgano de gobierno, un auditor, un tribunal o un panel de ética examinó formalmente si algo salió mal, etiquetado para que usted pueda distinguir una alegación de una conclusión.</span></p>
-  <figure class="page-banner"><img src="assets/government-building-alternate-hero.webp" alt="Conceptual editorial illustration of a government building, alternate view" data-alt-en="Conceptual editorial illustration of a government building, alternate view" data-alt-es="Ilustración editorial conceptual de un edificio de gobierno, vista alternativa" loading="lazy" /><figcaption><span data-en>Government and investigations. Conceptual illustration of a generic government building, not the Nevada State Capitol.</span><span data-es>Gobierno e investigaciones. Ilustración conceptual de un edificio de gobierno genérico, no el Capitolio estatal de Nevada.</span></figcaption></figure>
+  <figure class="page-banner"><picture><source media="(max-width:760px)" srcset="assets/government-building-alternate-hero-800.webp" /><img src="assets/government-building-alternate-hero.webp" alt="Conceptual editorial illustration of a government building, alternate view" data-alt-en="Conceptual editorial illustration of a government building, alternate view" data-alt-es="Ilustración editorial conceptual de un edificio de gobierno, vista alternativa" loading="lazy" /></picture><figcaption><span data-en>Government and investigations. Conceptual illustration of a generic government building, not the Nevada State Capitol.</span><span data-es>Gobierno e investigaciones. Ilustración conceptual de un edificio de gobierno genérico, no el Capitolio estatal de Nevada.</span></figcaption></figure>
   
   <details class="tour expl"><summary><span data-en><strong>Allegation, finding, verdict: three different things.</strong></span><span data-es><strong>Alegación, conclusión, veredicto: tres cosas diferentes.</strong></span></summary> <span data-en>An <strong>allegation</strong> is someone saying something went wrong; it starts a process and proves nothing. A <strong>finding</strong> is what an auditor, ethics panel, or judge concluded after looking at records; that is evidence. A <strong>settlement or stipulation</strong> sits in between: the parties agree on facts and consequences without a full fight. Each case below is labeled with which of these it is.</span><span data-es>Una <strong>alegación</strong> es que alguien dice que algo salió mal; inicia un proceso y no prueba nada. Una <strong>conclusión</strong> es lo que un auditor, un panel de ética o un juez concluyó después de revisar los registros; eso es evidencia. Un <strong>acuerdo o estipulación</strong> está en el medio: las partes acuerdan los hechos y las consecuencias sin una disputa completa. Cada caso de abajo está etiquetado con cuál de estas cosas es.</span></details>
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> this page separates allegations from findings. Two cases ended in ethics dispositions: a city manager's <a href="https://www.ethics.nv.gov/siteassets/ethics.nv.gov/content/resources/2025.6-july-nevada-commission-on-ethics-newsletter.pdf" target="_blank" rel="noopener">$630,000 self-contract</a> was substantiated by an ethics finding, and Governor-elect Ford's sponsored travel was resolved by stipulated agreement on December 2, 2026. A state audit substantiated procurement failures at the school district. The remaining cases are pending, resolved without findings, or still only reported; each case below carries its disposition in its title.</span><span data-es><strong>La respuesta corta:</strong> esta página separa las alegaciones de las conclusiones. Dos casos terminaron en resoluciones de ética: el <a href="https://www.ethics.nv.gov/siteassets/ethics.nv.gov/content/resources/2025.6-july-nevada-commission-on-ethics-newsletter.pdf" target="_blank" rel="noopener">contrato propio de $630,000</a> de un administrador municipal fue corroborado por una conclusión de ética, y los viajes patrocinados del gobernador electo Ford se resolvieron mediante un acuerdo estipulado el 2 de diciembre de 2026. Una auditoría estatal corroboró fallas de contratación en el distrito escolar. Los casos restantes están pendientes, resueltos sin conclusiones o todavía solo reportados; cada caso siguiente lleva su resolución en el título.</span></p></div>
@@ -1855,7 +1881,7 @@
 <section class="page" id="page-neighborhoods">
   <h2><span data-en>Neighborhood and community impact</span><span data-es>Impacto en los vecindarios y la comunidad</span></h2>
   <p class="lede"><span data-en>Where government decisions land on actual streets: new housing and industrial parks, water rates, a neighborhood whose homes are sinking, and homelessness.</span><span data-es>Donde las decisiones del gobierno llegan a las calles reales: viviendas nuevas y parques industriales, tarifas del agua, un vecindario cuyas casas se están hundiendo y las personas sin hogar.</span></p>
-  <figure class="page-banner"><img src="assets/las-vegas-skyline-alternate-hero.webp" alt="Conceptual editorial illustration of the Las Vegas skyline, alternate view" data-alt-en="Conceptual editorial illustration of the Las Vegas skyline, alternate view" data-alt-es="Ilustración editorial conceptual del horizonte de Las Vegas, vista alternativa" loading="lazy" /><figcaption><span data-en>Our Nevada: Las Vegas skyline. Conceptual illustration, not a photograph.</span><span data-es>Nuestra Nevada: el horizonte de Las Vegas. Ilustración conceptual, no una fotografía.</span></figcaption></figure>
+  <figure class="page-banner"><picture><source media="(max-width:760px)" srcset="assets/las-vegas-skyline-alternate-hero-800.webp" /><img src="assets/las-vegas-skyline-alternate-hero.webp" alt="Conceptual editorial illustration of the Las Vegas skyline, alternate view" data-alt-en="Conceptual editorial illustration of the Las Vegas skyline, alternate view" data-alt-es="Ilustración editorial conceptual del horizonte de Las Vegas, vista alternativa" loading="lazy" /></picture><figcaption><span data-en>Our Nevada: Las Vegas skyline. Conceptual illustration, not a photograph.</span><span data-es>Nuestra Nevada: el horizonte de Las Vegas. Ilustración conceptual, no una fotografía.</span></figcaption></figure>
   
   <details class="tour expl"><summary><span data-en><strong>How to read a project row:</strong></span><span data-es><strong>Cómo leer una fila de proyecto:</strong></span></summary> <span data-en>Keep three numbers separate, because headlines mix them up. </span><span data-es>Mantenga tres números por separado, porque los titulares los mezclan. </span><strong><span data-en>Cost</span><span data-es>Costo</span></strong><span data-en> is the estimated total price. </span><span data-es> es el precio total estimado. </span><strong><span data-en>Funding</span><span data-es>Financiamiento</span></strong><span data-en> is who is actually paying: state, city, federal, or a private developer. </span><span data-es> es quién paga en realidad: el estado, la ciudad, el gobierno federal o un desarrollador privado. </span><strong><span data-en>Public money</span><span data-es>Dinero público</span></strong><span data-en> is only the taxpayer share: the ballpark costs roughly $2 billion in total, but the public contribution is capped at $380 million. Then check whether an impact figure is a projection (jobs or homes someone forecasts) or a result (something already built or counted). The homeless figure comes from a Point-in-Time count: volunteers counting everyone they can find on one night in January. It is a snapshot and almost certainly an undercount, not a yearly total.</span><span data-es> es solo la parte de los contribuyentes: el estadio cuesta cerca de $2 mil millones en total, pero la contribución pública tiene un tope de $380 millones. Luego revise si una cifra de impacto es una proyección (empleos o viviendas que alguien pronostica) o un resultado (algo ya construido o contado). La cifra de personas sin hogar viene de un conteo Point-in-Time: voluntarios que cuentan a todas las personas que pueden encontrar en una noche de enero. Es una foto de un momento y casi con seguridad un conteo menor que el real, no un total del año.</span></details>
 
@@ -2368,7 +2394,7 @@
     <a href="#issue-badlands"><span data-en>Badlands</span><span data-es>Badlands</span></a>
     <a href="#issue-homelessness"><span data-en>Homelessness and housing costs</span><span data-es>Personas sin hogar y costos de la vivienda</span></a>
   </nav>
-  <figure class="page-banner"><img src="assets/desert-water-alternate-hero.webp" alt="Conceptual editorial illustration of desert landscape, Joshua trees, and water" data-alt-en="Conceptual editorial illustration of desert landscape, Joshua trees, and water" data-alt-es="Ilustración editorial conceptual de un paisaje desértico, árboles de Josué y agua" loading="lazy" /><figcaption><span data-en>Environment and water: Nevada desert and reservoir. Conceptual illustration, not a photograph.</span><span data-es>Medio ambiente y agua: el desierto de Nevada y un embalse. Ilustración conceptual, no una fotografía.</span></figcaption></figure>
+  <figure class="page-banner"><picture><source media="(max-width:760px)" srcset="assets/desert-water-alternate-hero-800.webp" /><img src="assets/desert-water-alternate-hero.webp" alt="Conceptual editorial illustration of desert landscape, Joshua trees, and water" data-alt-en="Conceptual editorial illustration of desert landscape, Joshua trees, and water" data-alt-es="Ilustración editorial conceptual de un paisaje desértico, árboles de Josué y agua" loading="lazy" /></picture><figcaption><span data-en>Environment and water: Nevada desert and reservoir. Conceptual illustration, not a photograph.</span><span data-es>Medio ambiente y agua: el desierto de Nevada y un embalse. Ilustración conceptual, no una fotografía.</span></figcaption></figure>
   <div class="grid c2" style="margin-bottom:20px">
     <div class="card" style="grid-column:1/-1"><div class="qrow"><span class="qnum">5</span><div><h3 style="margin:0 0 4px"><span data-en>Did any of it work?</span><span data-es>¿Funcionó algo de esto?</span></h3><p style="margin:0"><span data-en>Mixed, and measurably worse in three places: the school district lost more than 10,400 students in one year; Southern Nevada homelessness rose 12% to 8,859 people despite $252 million in county commitments; and a new federal Colorado River framework could, in a severe shortage, cut up to 213,556 acre-feet of Nevada&rsquo;s 300,000 acre-foot water allocation. Nevada sued over it on August 24, 2026, and the case was pending.</span><span data-es>Resultados mixtos, y mediblemente peores en tres lugares: el distrito escolar perdió más de 10,400 estudiantes en un año; las personas sin hogar en el sur de Nevada subieron un 12% hasta 8,859 personas a pesar de $252 millones en compromisos del condado; y un nuevo marco federal del río Colorado podría, en una escasez severa, recortar hasta 213,556 acres-pie de la asignación de agua de Nevada de 300,000 acres-pie. Nevada presentó una demanda por esto el 24 de agosto de 2026, y el caso estaba en curso.</span></p></div></div></div>
   </div>
@@ -2636,6 +2662,10 @@
     document.querySelectorAll('img').forEach(function(img){
       var s = img.getAttribute('src');
       if(s && s.indexOf('http') !== 0 && s.charAt(0) !== '/' && s.indexOf('data:') !== 0){ img.src = img.src; }
+    });
+    document.querySelectorAll('picture > source[srcset]').forEach(function(s){
+    var u = s.getAttribute('srcset');
+    if(u && u.indexOf('http') !== 0 && u.charAt(0) !== '/' && u.indexOf('data:') !== 0){ s.srcset = new URL(u, document.baseURI).href; }
     });
   }
   var btns = document.querySelectorAll('.cat-item[data-page], .tool-link[data-page]');
@@ -3861,6 +3891,19 @@
     });
   },{rootMargin:'-120px 0px -55% 0px'});
   pairs.forEach(function(p){io.observe(p.target);});
+})();
+</script>
+<script>
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('#page-meetings details.expl, #page-investigations details.expl').forEach(function(d){ if(!d.open){ d.open=true; opened.push(d); } });
+  });
+  window.addEventListener('afterprint',function(){
+    opened.forEach(function(d){ d.open=false; });
+    opened=[];
+  });
 })();
 </script>
 </body>

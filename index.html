@@ -828,11 +828,6 @@
   /* ============ V5 Phase 6 (part 3): Proposal 7 jump bars (phone widths, five longest views; set re-derived Dec 13, 2026 evening design package R1: Voting, Promise Tracker, Glossary, Elections, Issues) ============ */
   .totop{display:none}
   @media (max-width:700px){
-  #page-voting .section-index,#page-glossary .section-index,#page-elections .section-index,#page-promises .section-index,#page-issues .section-index{position:sticky;top:59px;z-index:60;background:var(--nevada-navy);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:6px 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  #page-voting .section-index::-webkit-scrollbar,#page-glossary .section-index::-webkit-scrollbar,#page-elections .section-index::-webkit-scrollbar,#page-promises .section-index::-webkit-scrollbar,#page-issues .section-index::-webkit-scrollbar{display:none}
-  #page-voting .section-index a,#page-glossary .section-index a,#page-elections .section-index a,#page-promises .section-index a,#page-issues .section-index a{color:#fff;background:transparent;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;text-decoration:none}
-  #page-voting .section-index a.on,#page-glossary .section-index a.on,#page-elections .section-index a.on,#page-promises .section-index a.on,#page-issues .section-index a.on{background:#C9A961;color:#0B2D5B;font-weight:700}
-  #page-voting [id],#page-glossary [id],#page-elections [id],#page-promises [id],#page-issues [id]{scroll-margin-top:125px}
   #page-voting .totop,#page-glossary .totop,#page-elections .totop,#page-promises .totop,#page-issues .totop{display:block;text-align:right;font-size:.85rem;margin:16px 0 0}
   #page-voting,#page-glossary,#page-elections,#page-promises,#page-issues{scroll-margin-top:59px}
   }
@@ -918,8 +913,8 @@
   .meta-line{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);font-size:.82rem;color:var(--text-meta);border-top:1px solid var(--border-hairline);border-bottom:1px solid var(--border-hairline);padding:var(--space-2) 0;margin:0 0 var(--space-6)}
   .meta-line b{color:var(--text-secondary);font-weight:700}
   /* Session view title as the view's one visible h1 (D8): same rendering as the .page h2 it replaces */
-  #page-session h1.page-title{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 6px;line-height:1.15}
-  @media (max-width:860px){ #page-session h1.page-title{font-size:1.38rem;line-height:1.2} }
+  h1.page-title{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 6px;line-height:1.15}
+  @media (max-width:860px){ h1.page-title{font-size:1.38rem;line-height:1.2} }
   /* Table of contents: one generated list, two forms (builder script at end of body) */
   .toc-m{border-top:1px solid var(--border-hairline);border-bottom:1px solid var(--border-hairline);margin:0 0 var(--space-6);background:var(--bg-surface)}
   .toc-toggle{width:100%;display:flex;align-items:center;gap:var(--space-3);background:none;border:0;font:inherit;cursor:pointer;padding:var(--space-3) var(--space-4);min-height:48px;color:var(--nevada-navy);text-align:left}
@@ -943,7 +938,7 @@
   }
   @media (prefers-reduced-motion: reduce){ .toc-toggle .chev{transition:none} }
   /* Session cards take the 8px card radius, existing shadow kept (D6, Session only) */
-  #page-session .card,#page-session .stat{border-radius:var(--radius-card)}
+  #page-session .card,#page-session .stat,#page-region .card,#page-region .stat,#page-state .card,#page-state .stat,#page-nlv .card,#page-nlv .stat,#page-lv .card,#page-lv .stat,#page-money .card,#page-money .stat,#page-spending .card,#page-spending .stat,#page-meetings .card,#page-meetings .stat,#page-voting .card,#page-voting .stat,#page-glossary .card,#page-glossary .stat,#page-elections .card,#page-elections .stat,#page-issues .card,#page-issues .stat{border-radius:var(--radius-card)}
   /* Masthead search entry point (D3): icon button on phones only; the search
      panel itself, its engine and its results are unchanged */
   .search-toggle{display:none}
@@ -1308,16 +1303,13 @@
 </section>
 
 <!-- ============================ NLV ============================ -->
-<section class="page" id="page-nlv">
-  <h2><span data-en>North Las Vegas: <a href="https://www.cityofnorthlasvegas.com/our-city/city-manager/leadership-team" target="_blank" rel="noopener">who runs your city</a></span><span data-es>North Las Vegas: <a href="https://www.cityofnorthlasvegas.com/our-city/city-manager/leadership-team" target="_blank" rel="noopener">quién gobierna su ciudad</a></span></h2>
+<section class="page" id="page-nlv" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="government"><span data-en>Government</span><span data-es>Gobierno</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>North Las Vegas: <a href="https://www.cityofnorthlasvegas.com/our-city/city-manager/leadership-team" target="_blank" rel="noopener">who runs your city</a></span><span data-es>North Las Vegas: <a href="https://www.cityofnorthlasvegas.com/our-city/city-manager/leadership-team" target="_blank" rel="noopener">quién gobierna su ciudad</a></span></h1>
   <p class="lede"><span data-en>North Las Vegas is run day to day by <a href="https://www.cityofnorthlasvegas.com/our-city/city-manager/leadership-team" target="_blank" rel="noopener">an appointed City Manager, not the mayor</a>. The mayor and four council members, one per ward, set policy, pass the budget, and hire that manager.</span><span data-es>North Las Vegas lo administra día a día <a href="https://www.cityofnorthlasvegas.com/our-city/city-manager/leadership-team" target="_blank" rel="noopener">un administrador municipal designado, no la alcaldesa</a>. La alcaldesa y cuatro miembros del concejo, uno por distrito, fijan las políticas, aprueban el presupuesto y contratan a ese administrador.</span></p>
-  <nav class="section-index" aria-label="Section index: North Las Vegas" data-al-en="Section index: North Las Vegas" data-al-es="Índice de la sección: North Las Vegas">
-    <a href="#nlv-leadership"><span data-en>City leadership</span><span data-es>Liderazgo de la ciudad</span></a>
-    <a href="#nlv-mayor-record"><span data-en>Mayor Goynes-Brown: the record (term ended December 2, 2026)</span><span data-es>Alcaldesa Goynes-Brown: su historial (el mandato terminó el 2 de diciembre de 2026)</span></a>
-    <a href="#nlv-council-2026"><span data-en>What the council did in 2026</span><span data-es>Lo que hizo el concejo en 2026</span></a>
-    <a href="#nlv-water-services"><span data-en>Your water bill and city services</span><span data-es>Su factura de agua y los servicios de la ciudad</span></a>
-    <a href="#nlv-resident-actions"><span data-en>What a North Las Vegas resident can do</span><span data-es>Qué puede hacer un residente de North Las Vegas</span></a>
-  </nav>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">4</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>The City of North Las Vegas</span><span data-es>La ciudad de North Las Vegas</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <figure class="page-banner"><img src="assets/public-meeting-hero.webp" alt="Conceptual editorial illustration of a public city government meeting" data-alt-en="Conceptual editorial illustration of a public city government meeting" data-alt-es="Ilustración editorial conceptual de una reunión pública del gobierno municipal" loading="lazy" /><figcaption><span data-en>Local government: a public meeting. Conceptual illustration, not a photograph of a specific meeting.</span><span data-es>Gobierno local: una reunión pública. Ilustración conceptual, no una fotografía de una reunión específica.</span></figcaption></figure>
 
   <div class="plain"><span data-en><strong>In plain English:</strong> When something goes right or wrong in city services, the council is accountable to voters and the city manager is accountable to the council. The biggest open story in city government is a $630,000 contract the previous city manager negotiated for his own company, covered on the Investigations page.</span><span data-es><strong>En lenguaje claro:</strong> Cuando algo sale bien o mal en los servicios de la ciudad, el concejo rinde cuentas a los votantes y el administrador municipal rinde cuentas al concejo. La historia abierta más importante del gobierno municipal es un contrato de $630,000 que el administrador municipal anterior negoció para su propia empresa, tratado en la página de Investigaciones.</span></div>
@@ -1369,19 +1361,18 @@
     <li><span data-en>Read the 2027 bill draft list for revivals of the drug-price cap, the senior rent cap, corporate home-buyer limits, and any film-credit successor, and compare Ford&rsquo;s signing pledges against what actually reaches his desk.</span><span data-es>Lea la lista de borradores de proyectos de 2027 para buscar regresos del tope a los precios de medicamentos, el tope al alquiler para adultos mayores, los límites a los compradores corporativos de viviendas y cualquier sucesor del crédito para cine, y compare las promesas de firma de Ford con lo que en realidad llega a su escritorio.</span></li>
     <li><span data-en>In the water case, distinguish the 50,000 acre-foot certain cut from the 213,556 acre-foot worst case in every public claim, including officials&rsquo;.</span><span data-es>En el caso del agua, distinga el recorte seguro de 50,000 acres-pie del peor caso de 213,556 acres-pie en cada afirmación pública, incluidas las de los funcionarios.</span></li>
   </ol><p class="note" style="margin-bottom:0"><span data-en>Every meeting of these bodies is open to the public, and agendas are posted a few days ahead: the agenda is the menu of decisions about to be made. You do not need to be an expert to speak in public comment: saying which item affects your street, and asking what it costs and who decided, is exactly what the period is for.</span><span data-es>Cada reunión de estos órganos está abierta al público, y las agendas se publican unos días antes: la agenda es el menú de las decisiones que están por tomarse. Usted no necesita ser un experto para hablar en el comentario público: decir qué punto afecta su calle, y preguntar cuánto cuesta y quién lo decidió, es exactamente para lo que sirve ese período.</span></p></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ LAS VEGAS ============================ -->
-<section class="page" id="page-lv">
-  <h2><span data-en>Las Vegas: who runs your city</span><span data-es>Las Vegas: quién gobierna su ciudad</span></h2>
+<section class="page" id="page-lv" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="government"><span data-en>Government</span><span data-es>Gobierno</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>Las Vegas: who runs your city</span><span data-es>Las Vegas: quién gobierna su ciudad</span></h1>
   <p class="lede"><span data-en>Las Vegas runs on council-manager government. Residents elect the mayor, six council members, and six municipal court judges. The council appoints the city manager, who runs the city day to day.</span><span data-es>Las Vegas funciona con un gobierno de concejo y administrador. Los residentes eligen a la alcaldesa, a seis miembros del concejo y a seis jueces del tribunal municipal. El concejo designa al administrador municipal, quien dirige la ciudad en el día a día.</span> <span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span></p>
-  <nav class="section-index" aria-label="Section index: Las Vegas" data-al-en="Section index: Las Vegas" data-al-es="Índice de la sección: Las Vegas">
-    <a href="#lv-leadership"><span data-en>City leadership</span><span data-es>Liderazgo de la ciudad</span></a>
-    <a href="#lv-mayor-record"><span data-en>Mayor Goodman: the record (term ended December 4, 2024)</span><span data-es>Alcaldesa Goodman: su historial (el mandato terminó el 4 de diciembre de 2024)</span></a>
-    <a href="#lv-council-2026"><span data-en>What the council did in 2026</span><span data-es>Lo que hizo el concejo en 2026</span></a>
-    <a href="#lv-services"><span data-en>City services</span><span data-es>Servicios de la ciudad</span></a>
-    <a href="#lv-resident-actions"><span data-en>What a Las Vegas resident can do</span><span data-es>Qué puede hacer un residente de Las Vegas</span></a>
-  </nav>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">4</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>The City of Las Vegas</span><span data-es>La ciudad de Las Vegas</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <figure class="page-banner"><img src="assets/public-meeting-hero.webp" alt="Conceptual editorial illustration of a public city government meeting" data-alt-en="Conceptual editorial illustration of a public city government meeting" data-alt-es="Ilustración editorial conceptual de una reunión pública del gobierno municipal" loading="lazy" /><figcaption><span data-en>Local government: a public meeting. Conceptual illustration, not a photograph of a specific meeting.</span><span data-es>Gobierno local: una reunión pública. Ilustración conceptual, no una fotografía de una reunión específica.</span></figcaption></figure>
 
   <div class="plain"><span data-en><strong>In plain English:</strong> When something goes right or wrong in city services, the council is accountable to voters and the city manager is accountable to the council. The city has operated under council-manager government since January 1, 1944, under a charter approved by the voters and adopted by the Legislature.</span><span data-es><strong>En lenguaje claro:</strong> Cuando algo sale bien o mal en los servicios de la ciudad, el concejo rinde cuentas a los votantes y el administrador municipal rinde cuentas al concejo. La ciudad opera con un gobierno de concejo y administrador desde el 1 de enero de 1944, bajo una carta orgánica aprobada por los votantes y adoptada por la Legislatura.</span> <span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span></div>
@@ -1458,17 +1449,18 @@
     <li><span data-en>Track the CCSD board: school decisions land on Las Vegas residents too. <a href="https://ccsd.community.diligentoneplatform.com/portal/members.aspx?id=42" target="_blank" rel="noopener">The board meets at 2832 E. Flamingo Rd</a>.</span><span data-es>Siga la junta de CCSD: las decisiones escolares también afectan a los residentes de Las Vegas. <a href="https://ccsd.community.diligentoneplatform.com/portal/members.aspx?id=42" target="_blank" rel="noopener">La junta se reúne en 2832 E. Flamingo Rd</a>.</span></li>
     <li><span data-en>Know which decisions are the county&rsquo;s: the Strip, the airport, the hospital, and everything in unincorporated areas answer to the County Commission. <a href="https://www.clarkcountynv.gov/" target="_blank" rel="noopener">The commission meets at 500 S. Grand Central Pkwy.; agendas are at clarkcountynv.gov</a>.</span><span data-es>Sepa qué decisiones son del condado: el Strip, el aeropuerto, el hospital y todo lo que está en áreas no incorporadas responden ante la Comisión del Condado. <a href="https://www.clarkcountynv.gov/" target="_blank" rel="noopener">La comisión se reúne en 500 S. Grand Central Pkwy.; las agendas están en clarkcountynv.gov</a>.</span></li>
   </ol><p class="note" style="margin-bottom:0"><span data-en>Every meeting of these bodies is open to the public, and agendas are posted a few days ahead: the agenda is the menu of decisions about to be made. You do not need to be an expert to speak in public comment: saying which item affects your street, and asking what it costs and who decided, is exactly what the period is for.</span><span data-es>Cada reunión de estos órganos está abierta al público, y las agendas se publican unos días antes: la agenda es el menú de las decisiones que están por tomarse. Usted no necesita ser un experto para hablar en el comentario público: decir qué punto afecta su calle, y preguntar cuánto cuesta y quién lo decidió, es exactamente para lo que sirve ese período.</span></p></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ REGION ============================ -->
-<section class="page" id="page-region">
-  <h2><span data-en>Clark County, the valley, and the schools</span><span data-es>El Condado de Clark, el valle y las escuelas</span></h2>
+<section class="page" id="page-region" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="government"><span data-en>Government</span><span data-es>Gobierno</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>Clark County, the valley, and the schools</span><span data-es>El Condado de Clark, el valle y las escuelas</span></h1>
   <p class="lede"><span data-en>Most big services in the valley, schools, water, roads, flood control, public health, are run not by your city but by the county or by regional boards most voters never hear about.</span><span data-es>La mayoría de los servicios grandes del valle, escuelas, agua, carreteras, control de inundaciones y salud pública, no los administra su ciudad, sino el condado o juntas regionales de las que la mayoría de los votantes nunca escucha.</span></p>
-  <nav class="section-index" aria-label="Section index: County and Schools" data-al-en="Section index: County and Schools" data-al-es="Índice de la sección: Condado y escuelas">
-    <a href="#region-commissioners"><span data-en>Board of County Commissioners</span><span data-es>Junta de Comisionados del Condado</span></a>
-    <a href="#region-schools"><span data-en>The school district: the region&rsquo;s largest fiscal stress</span><span data-es>El distrito escolar: la mayor presión fiscal de la región</span></a>
-    <a href="#region-agencies"><span data-en>Regional agencies</span><span data-es>Agencias regionales</span></a>
-  </nav>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">3</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>Clark County and the Clark County School District</span><span data-es>El condado de Clark y el Distrito Escolar del Condado de Clark</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
 
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> most big services in the valley, schools, water, roads, flood control, public health, are run not by your city but by the county or by regional boards. The region's largest fiscal stress is the school district: <a href="https://resources.finalsite.net/images/v1789492563/ccsdnet/n40lukhksuastye2f6vb/CCSD_JustTheFacts_SchoolBudgetsFall20261.pdf" target="_blank" rel="noopener">enrollment fell from 297,833 in 2022-23 to 270,975 in 2026-27</a>, and because state money follows the student count, funding fell with it, <a href="https://resources.finalsite.net/images/v1789492563/ccsdnet/n40lukhksuastye2f6vb/CCSD_JustTheFacts_SchoolBudgetsFall20261.pdf" target="_blank" rel="noopener">a $51.6 million reduction in fall 2026</a>.</span><span data-es><strong>La respuesta corta:</strong> la mayoría de los grandes servicios del valle, escuelas, agua, carreteras, control de inundaciones y salud pública, no los administra su ciudad, sino el condado o juntas regionales. La mayor presión fiscal de la región es el distrito escolar: <a href="https://resources.finalsite.net/images/v1789492563/ccsdnet/n40lukhksuastye2f6vb/CCSD_JustTheFacts_SchoolBudgetsFall20261.pdf" target="_blank" rel="noopener">la matrícula bajó de 297,833 en 2022-23 a 270,975 en 2026-27</a> y, como el dinero estatal sigue el conteo de estudiantes, el financiamiento bajó con ella, <a href="https://resources.finalsite.net/images/v1789492563/ccsdnet/n40lukhksuastye2f6vb/CCSD_JustTheFacts_SchoolBudgetsFall20261.pdf" target="_blank" rel="noopener">una reducción de $51.6 millones en el otoño de 2026</a>.</span></p></div>
   <div class="tour"><span data-en><strong>Which government does what:</strong> Your <strong>city</strong> handles police, fire, streets, and zoning inside its borders. <strong>Clark County</strong> runs regional services: courts, the hospital, social services, and everything in unincorporated areas, including the Strip, which is not inside the City of Las Vegas at all. The <strong>school district (CCSD)</strong> is separate, with its own elected board, which is why neither the mayor nor the county commission can fix a school budget. <strong>Water</strong> has its own agencies, and the same county commissioners reappear wearing water-board hats: same people, different legal authority. The <strong>state</strong> writes the rules all of them live under.</span><span data-es><strong>Qué gobierno hace qué:</strong> Su <strong>ciudad</strong> se encarga de la policía, los bomberos, las calles y la zonificación dentro de sus límites. El <strong>Condado de Clark</strong> administra los servicios regionales: los tribunales, el hospital, los servicios sociales y todo lo que está en áreas no incorporadas, incluido el Strip, que no está dentro de la Ciudad de Las Vegas. El <strong>distrito escolar (CCSD)</strong> es independiente, con su propia junta elegida, y por eso ni la alcaldesa ni la comisión del condado pueden arreglar un presupuesto escolar. El <strong>agua</strong> tiene sus propias agencias, y los mismos comisionados del condado reaparecen como junta del agua: las mismas personas, otra autoridad legal. El <strong>estado</strong> escribe las reglas bajo las que todos ellos operan.</span></div>
@@ -1519,19 +1511,19 @@
     <div class="card"><h4><span data-en>Other valley cities</span><span data-es>Otras ciudades del valle</span></h4><p><span data-en><strong>Las Vegas:</strong> Mayor Shelley Berkley, City Manager Mike Janssen, <a href="https://files.lasvegasnevada.gov/finance/2027_Fiscal_Year/City-of-LV-FY2027-Final-Budget.pdf" target="_blank" rel="noopener">population 678,922 in city material. FY 2026 budget $2.3 billion with a $24.9 million deficit noted</a>, before the Badlands settlement&rsquo;s second payment.</span><span data-es><strong>Las Vegas:</strong> Alcaldesa Shelley Berkley, administrador municipal Mike Janssen, <a href="https://files.lasvegasnevada.gov/finance/2027_Fiscal_Year/City-of-LV-FY2027-Final-Budget.pdf" target="_blank" rel="noopener">población de 678,922 en material de la ciudad. Presupuesto del año fiscal 2026 de $2.3 mil millones con un déficit señalado de $24.9 millones</a>, antes del segundo pago del acuerdo de Badlands.</span> <span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></p><p style="margin-bottom:0"><span data-en><strong>Henderson:</strong> <a href="https://www.cityofhenderson.com/Home/Components/News/News/2014/567?widgetId=41" target="_blank" rel="noopener">Mayor Michelle Romero re-elected Nov. 3, 2026, 60.64% to 39.36% over Hollie Chadwick (certified)</a>. <strong>Boulder City:</strong> <a href="https://www.flybvu.com/DocumentCenter/View/16061/One-Team-Together-2026-State-of-the-City-Power-Point" target="_blank" rel="noopener">its 2026 State of the City thanked the governor for AB 530, noting about 26 cents per gallon to RTC and 500+ projects in a decade</a>.</span><span data-es><strong>Henderson:</strong> <a href="https://www.cityofhenderson.com/Home/Components/News/News/2014/567?widgetId=41" target="_blank" rel="noopener">La alcaldesa Michelle Romero fue reelegida el 3 de nov. de 2026, 60.64% a 39.36% sobre Hollie Chadwick (certificado)</a>. <strong>Boulder City:</strong> <a href="https://www.flybvu.com/DocumentCenter/View/16061/One-Team-Together-2026-State-of-the-City-Power-Point" target="_blank" rel="noopener">su informe sobre el estado de la ciudad de 2026 agradeció al gobernador por AB 530, y señaló unos 26 centavos por galón para RTC y más de 500 proyectos en una década</a>.</span></p></div>
     <div class="card"><h4><span data-en>Health and flood control</span><span data-es>Salud y control de inundaciones</span></h4><p style="margin-bottom:0"><span data-en><a href="http://media.southernnevadahealthdistrict.org/download/boh/2026/0723/item-vii-1.pdf" target="_blank" rel="noopener">The Southern Nevada Health District&rsquo;s June 24, 2026 finance minutes show a FY26 General Fund of $112.6 million and FY27 staffing flat at 871.4 FTE</a>.</span><span data-es><a href="http://media.southernnevadahealthdistrict.org/download/boh/2026/0723/item-vii-1.pdf" target="_blank" rel="noopener">Las actas de finanzas del 24 de junio de 2026 del Southern Nevada Health District muestran un Fondo General del año fiscal 26 de $112.6 millones y una plantilla del año fiscal 27 sin cambios, en 871.4 FTE</a>.</span> <a class="chip r" href="http://media.southernnevadahealthdistrict.org/download/boh/2026/0723/item-vii-1.pdf" target="_blank" rel="noopener"><span data-en>Reported</span><span data-es>Reportado</span></a> <span data-en>No separate major Regional Flood Control District fiscal decision was documented.</span><span data-es>No se documentó ninguna otra decisión fiscal importante por separado del Regional Flood Control District.</span></p></div>
   </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ STATE ============================ -->
-<section class="page" id="page-state">
-  <h2><span data-en>Nevada state government</span><span data-es>Gobierno estatal de Nevada</span></h2>
+<section class="page" id="page-state" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="government"><span data-en>Government</span><span data-es>Gobierno</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>Nevada state government</span><span data-es>Gobierno estatal de Nevada</span></h1>
   <p class="lede"><span data-en>The state sets the rules cities and counties live under: how schools are funded, what can be taxed, and which programs exist. <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">On the certified 2026 results, control of the governorship changes hands on January 4, 2027</a>.</span><span data-es>El estado fija las reglas bajo las que viven las ciudades y los condados: cómo se financian las escuelas, qué se puede gravar y qué programas existen. <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">Según los resultados certificados de 2026, el control de la gobernación cambia de manos el 4 de enero de 2027</a>.</span></p>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">4</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>Nevada state government</span><span data-es>El gobierno estatal de Nevada</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">on the certified 2026 results, control of the governorship changes hands on January 4, 2027, when Aaron Ford succeeds Joe Lombardo</a>. Every statewide office, who holds it now and who holds it from January 2027, is in the table below. This page also keeps the incoming administration's transition roster and the school funding figures the rest of the site points to.</span><span data-es><strong>La respuesta corta:</strong> <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">según los resultados certificados de 2026, el control de la gobernación cambia de manos el 4 de enero de 2027, cuando Aaron Ford suceda a Joe Lombardo</a>. Cada cargo estatal, quién lo ocupa ahora y quién lo ocupará desde enero de 2027, está en la tabla siguiente. Esta página también conserva la lista de transición de la administración entrante y las cifras de financiamiento escolar a las que apunta el resto del sitio.</span></p></div>
-  <nav class="section-index" aria-label="Section index: State Government" data-al-en="Section index: State Government" data-al-es="Índice de la sección: Gobierno estatal">
-    <a href="#state-offices"><span data-en>Statewide offices: now and from January 2027 (certified)</span><span data-es>Cargos estatales: ahora y desde enero de 2027 (certificado)</span></a>
-    <a href="#state-transition"><span data-en>The Ford transition, November to December 2026</span><span data-es>La transición de Ford, de noviembre a diciembre de 2026</span></a>
-    <a href="#state-legislature"><span data-en>The Legislature and the 2025 session</span><span data-es>La Legislatura y la sesión de 2025</span></a>
-    <a href="#state-k12"><span data-en>The state&rsquo;s biggest spending anchor: K-12</span><span data-es>El mayor gasto del estado: K-12</span></a>
-  </nav>
 
   <div class="tour"><span data-en>On the certified results, Democrats hold a <strong>trifecta</strong> from January 2027, with a two-thirds majority in the Assembly. What trifecta and supermajority mean, in plain English: </span><span data-es>Según los resultados certificados, los demócratas tienen una <strong>trifecta</strong> desde enero de 2027, con una mayoría de dos tercios en la Asamblea. Qué significan trifecta y supermayoría, en lenguaje claro: </span><button class="goto" data-goto="glossary"><span data-en>Glossary and Sources</span><span data-es>Glosario y fuentes</span></button></div>
 
@@ -1563,6 +1555,8 @@
     <p style="margin-top:0"><span data-en><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500 (2025) sets total public support at $13,889 per pupil in FY26 and $13,963 in FY27</a>. <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">The statewide base is $9,416 / $9,486; Clark County&rsquo;s adjusted base is $9,501 / $9,572</a>. <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">The General Fund appropriation to the Pupil-Centered Funding Plan is $1.397 billion (FY26) plus $1.377 billion (FY27)</a>. <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">Extra funding weights: English learners 0.45, at-risk students 0.35, gifted 0.12</a>.</span><span data-es><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">SB 500 (2025) fija el apoyo público total en $13,889 por alumno en el año fiscal 26 y $13,963 en el año fiscal 27</a>. <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">La base estatal es $9,416 / $9,486; la base ajustada del Condado de Clark es $9,501 / $9,572</a>. <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">La asignación del Fondo General al Plan de Financiamiento Centrado en el Alumno es de $1.397 mil millones (año fiscal 26) más $1.377 mil millones (año fiscal 27)</a>. <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">Pesos extra de financiamiento: estudiantes de inglés 0.45, estudiantes en riesgo 0.35, estudiantes dotados 0.12</a>.</span></p>
     <p style="margin-bottom:0"><span data-en><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">Money committees funded the levels in part with $242.6 million in transfers from the Education Stabilization Account</a>. A full enacted state General Fund total for the biennium is not shown here.</span><span data-es><a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">Los comités de dinero financiaron los niveles en parte con $242.6 millones en transferencias desde la Education Stabilization Account</a>. Aquí no se muestra un total completo aprobado del Fondo General estatal para el bienio.</span></p>
     <p class="src"><span data-en>Source: SB 500 enacted text:</span><span data-es>Fuente: texto aprobado de SB 500:</span> <a href="https://archive.leg.state.nv.us/Session/83rd2025/Bills/SB/SB500_EN.pdf" target="_blank" rel="noopener">archive.leg.state.nv.us</a></p>
+  </div>
+    </div>
   </div>
 </section>
 
@@ -1716,20 +1710,15 @@
 </section>
 
 <!-- ============================ MONEY ============================ -->
-<section class="page" id="page-money">
-  <h2><span data-en>Campaign money and political influence</span><span data-es>El dinero de campaña y la influencia política</span></h2>
+<section class="page" id="page-money" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="publicmoney"><span data-en>Public Money</span><span data-es>Dinero público</span></a> <span aria-hidden="true">/</span> <span data-en>Tracker</span><span data-es>Seguimiento</span></nav>
+  <h1 class="page-title"><span data-en>Campaign money and political influence</span><span data-es>El dinero de campaña y la influencia política</span></h1>
   <p class="lede"><span data-en>There are three different kinds of political money, and mixing them up is how people get misled. Because the direct channel is capped, the big money moved to the PAC channel: that is the story of 2026.</span><span data-es>Hay tres tipos diferentes de dinero político, y confundirlos es la forma en que se engaña a la gente. Como el canal directo tiene un límite, el dinero grande se movió al canal de los PAC: esa es la historia de 2026.</span></p>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Tracker</span><span data-es>Seguimiento</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">6</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>Campaigns and political money in Nevada</span><span data-es>Las campañas y el dinero político en Nevada</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> the big money did not go directly to candidates. Direct giving is capped at $10,000 per donor, so the money moved to affiliated PACs, about <a href="https://eurekasentinel.com/2026/10/22/our-top-takeaways-from-nevadas-new-campaign-finance-reports/" target="_blank" rel="noopener">$29.3 million or more spent or reserved on advertising</a> behind Lombardo and $14.1 million or more behind Ford as of mid-October 2026, and the candidate outspent roughly two to one on that advertising won. All figures cover January 1, 2025 to September 30, 2026; final reports are due in January 2027.</span><span data-es><strong>La respuesta corta:</strong> el dinero grande no fue directamente a los candidatos. Las donaciones directas tienen un tope de $10,000 por donante, así que el dinero se movió a PAC afiliados, cerca de <a href="https://eurekasentinel.com/2026/10/22/our-top-takeaways-from-nevadas-new-campaign-finance-reports/" target="_blank" rel="noopener">$29.3 millones o más gastados o reservados en publicidad</a> detrás de Lombardo y $14.1 millones o más detrás de Ford a mediados de octubre de 2026, y el candidato que gastó aproximadamente el doble en esa publicidad ganó. Todas las cifras cubren del 1 de enero de 2025 al 30 de septiembre de 2026; los informes finales vencen en enero de 2027.</span></p></div>
   <div class="period-banner"><span data-en>All figures below cover <a href="https://www.nvsos.gov/SOSCandidateServices/AnonymousAccess/CEFDSearchUU/ContributorDetails.aspx?o=VntAH%252fFiifn8AtWWbWJH2w%253d%253d" target="_blank" rel="noopener">January 1, 2025 to September 30, 2026</a> unless noted; final reports are due in January 2027 and were not yet due.</span><span data-es>Todas las cifras de abajo cubren <a href="https://www.nvsos.gov/SOSCandidateServices/AnonymousAccess/CEFDSearchUU/ContributorDetails.aspx?o=VntAH%252fFiifn8AtWWbWJH2w%253d%253d" target="_blank" rel="noopener">del 1 de enero de 2025 al 30 de septiembre de 2026</a>, salvo que se indique otra cosa; los informes finales vencen en enero de 2027 y aún no vencían.</span></div>
-  <nav class="section-index" aria-label="Section index: Campaign Money" data-al-en="Section index: Campaign Money" data-al-es="Índice de la sección: Dinero de campaña">
-    <a href="#money-channels"><span data-en>The three channels</span><span data-es>Los tres canales</span></a>
-    <a href="#money-governor"><span data-en>The governor&rsquo;s race: where the money actually was</span><span data-es>La carrera por la gobernación: dónde estaba el dinero en realidad</span></a>
-    <a href="#money-names"><span data-en>Why the same names keep appearing</span><span data-es>Por qué aparecen siempre los mismos nombres</span></a>
-    <a href="#money-nlv"><span data-en>North Las Vegas mayoral money, Q3 2026</span><span data-es>El dinero de la alcaldía de North Las Vegas, Q3 2026</span></a>
-    <a href="#money-las-vegas"><span data-en>Las Vegas money: the 2024 mayoral cycle and the 2026 council races</span><span data-es>El dinero de Las Vegas: el ciclo de la alcaldía de 2024 y las carreras del concejo de 2026</span></a>
-    <a href="#money-lobbying"><span data-en>Lobbying: governments lobbying government</span><span data-es>Cabildeo: gobiernos que hacen cabildeo ante el gobierno</span></a>
-    <a href="#money-relationships"><span data-en>Documented relationships, with the required caution</span><span data-es>Relaciones documentadas, con la cautela requerida</span></a>
-  </nav>
   
   <div class="plain" id="money-channels"><span data-en><strong>The three channels:</strong> Money given <strong>directly to a candidate</strong> is capped at $10,000 per donor in Nevada. Money given to a <strong>PAC</strong> (a political fund that supports candidates) plays by different rules. <strong>Independent spending</strong> is money outsiders spend on ads themselves, without giving it to the candidate at all. A donation by itself never proves a favor was traded, and nothing on this page claims one.</span><span data-es><strong>Los tres canales:</strong> El dinero que se da <strong>directamente a un candidato</strong> tiene un límite de $10,000 por donante en Nevada. El dinero que se da a un <strong>PAC</strong> (un fondo político que apoya a candidatos) sigue reglas diferentes. El <strong>gasto independiente</strong> es dinero que personas externas gastan en anuncios por su cuenta, sin dárselo al candidato. Una donación por sí sola nunca prueba que se haya intercambiado un favor, y nada en esta página afirma que se haya hecho.</span></div>
   <p class="src"><span data-en>The authoritative system is the Secretary of State&rsquo;s Aurora disclosure search:</span><span data-es>El sistema oficial es la búsqueda de divulgación Aurora de la Secretaría de Estado:</span> <a href="https://www.nvsos.gov/SOSCandidateServices/AnonymousAccess/CEFDSearchUU/ContributorDetails.aspx?o=VntAH%252fFiifn8AtWWbWJH2w%253d%253d" target="_blank" rel="noopener">nvsos.gov Aurora</a><span data-en>. Aurora itself warns that its data may not reflect paper-filed reports.</span><span data-es>. Aurora advierte que sus datos pueden no reflejar los informes presentados en papel.</span></p>
@@ -1817,20 +1806,20 @@
     <div class="card"><h4><span data-en>Gaming and energy money, film and stadium policy</span><span data-es>Dinero del juego y la energía, política de cine y estadios</span></h4><p><span data-en>Station Casinos, Las Vegas Sands, and others gave to Lombardo-aligned PACs while Lombardo championed the Athletics stadium framework (enacted 2023) and film credits (failed 2025). No source located ties a contribution to a specific vote or contract award, and the film bill failed despite the support.</span><span data-es>Station Casinos, Las Vegas Sands y otros dieron dinero a PAC aliados de Lombardo mientras Lombardo impulsaba el marco del estadio de los Athletics (aprobado en 2023) y los créditos para cine (fracasó en 2025). Ninguna fuente localizada vincula una contribución con un voto específico o una adjudicación de contrato, y el proyecto de cine fracasó a pesar del apoyo.</span></p><p style="margin-bottom:0"><span data-en><strong>Documented financial relationship only.</strong> Money and outcome diverged.</span><span data-es><strong>Solo una relación financiera documentada.</strong> El dinero y el resultado fueron por caminos distintos.</span></p></div>
     <div class="card"><h4><span data-en>Keep the categories separate</span><span data-es>Mantenga las categorías separadas</span></h4><p style="margin-bottom:0"><span data-en>The Juden and Edge Strategies matter is not a campaign-finance case: it is an ethics-law self-contracting case with a stipulated finding (see Investigations). Financial Disclosure Statements for individual officials are not reviewed line by line here; the state&rsquo;s Aurora disclosure search is the primary source.</span><span data-es>El asunto de Juden y Edge Strategies no es un caso de financiamiento de campañas: es un caso de autocontratación bajo la ley de ética, con una conclusión estipulada (vea Investigaciones). Las declaraciones de divulgación financiera de funcionarios individuales no se revisan línea por línea aquí; la búsqueda de divulgación Aurora del estado es la fuente principal.</span></p></div>
   </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ SPENDING ============================ -->
-<section class="page" id="page-spending">
-  <h2><span data-en>Where your tax money goes</span><span data-es>A dónde va el dinero de sus impuestos</span></h2>
+<section class="page" id="page-spending" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="publicmoney"><span data-en>Public Money</span><span data-es>Dinero público</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>Where your tax money goes</span><span data-es>A dónde va el dinero de sus impuestos</span></h1>
   <p class="lede"><span data-en>A budget is a plan, not proof of what was spent. This page follows the plan, the debt, and the biggest contracts for North Las Vegas, Clark County, and the school district. The City of Las Vegas absorbed a $286 million settlement over the Badlands golf course.</span><span data-es>Un presupuesto es un plan, no una prueba de lo que se gastó. Esta página sigue el plan, la deuda y los contratos más grandes de North Las Vegas, el Condado de Clark y el distrito escolar. La Ciudad de Las Vegas absorbió un acuerdo de $286 millones por el campo de golf Badlands.</span></p>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">4</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>Government budgets and spending in Southern Nevada</span><span data-es>Los presupuestos y el gasto de gobierno en el sur de Nevada</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> a budget is a plan, not proof of what was spent. North Las Vegas adopted a $1.05 billion budget for FY 2026-27, the largest documented contract problem on this page is a $630,000 consulting contract a city manager negotiated for his own company, and the largest single cost is the $286 million Badlands settlement the City of Las Vegas absorbed.</span><span data-es><strong>La respuesta corta:</strong> un presupuesto es un plan, no una prueba de lo que se gastó. North Las Vegas adoptó un presupuesto de $1.05 mil millones para el año fiscal 2026-27, el mayor problema contractual documentado en esta página es un contrato de consultoría de $630,000 que un administrador municipal negoció para su propia empresa, y el costo individual mayor es el acuerdo de Badlands de $286 millones que absorbió la Ciudad de Las Vegas.</span></p></div>
   <p class="note"><span data-en>This page compares governments side by side; the Budget Explorer breaks down one government at a time.</span><span data-es>Esta página compara los gobiernos lado a lado; el Explorador del presupuesto muestra un gobierno a la vez.</span> <button class="goto" type="button" data-goto="budget"><span data-en>Open the Budget Explorer</span><span data-es>Abrir el Explorador del presupuesto</span></button></p>
-  <nav class="section-index" aria-label="Section index: Your Tax Money" data-al-en="Section index: Your Tax Money" data-al-es="Índice de la sección: El dinero de sus impuestos">
-    <a href="#spending-budgets"><span data-en>Budgets side by side</span><span data-es>Presupuestos lado a lado</span></a>
-    <a href="#spending-debt"><span data-en>Debt</span><span data-es>Deuda</span></a>
-    <a href="#spending-contracts"><span data-en>Major contracts and vendors: documented items only</span><span data-es>Contratos y proveedores principales: solo puntos documentados</span></a>
-    <a href="#spending-patterns"><span data-en>Patterns flagged, not conclusions</span><span data-es>Patrones señalados, no conclusiones</span></a>
-  </nav>
   
   <div class="tour"><span data-en>Budgets below are adopted plans: permission, not proof of spending. How the three steps work: </span><span data-es>Los presupuestos siguientes son planes adoptados: un permiso, no una prueba del gasto. Cómo funcionan los tres pasos: </span><button class="goto" data-goto="budget"><span data-en>Budget Explorer</span><span data-es>Explorador del presupuesto</span></button></div>
 
@@ -1880,6 +1869,8 @@
       <li><span data-en>Clark County using one-time capital transfers for a recurring $27.8M operating gap in FY26: a classic structural-deficit flag the county itself disclosed.</span><span data-es>El Condado de Clark usa transferencias de capital por única vez para una brecha operativa recurrente de $27.8M en FY26: una señal clásica de déficit estructural que el propio condado reveló.</span></li>
     </ul></div>
     <div class="card"><h4><span data-en>An audit that cut the other way</span><span data-es>Una auditoría que apuntó en la otra dirección</span> <span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span></h4><p style="margin-bottom:0"><span data-en>A U.S. Department of Education review (Mar. 31, 2025) found CCSD&rsquo;s sampled pandemic-relief (ESSER) spending allowable and compliant, with no recommendations. CCSD had spent 98% of its roughly $778M allocation by Dec. 13, 2024. A clean federal review and a critical state procurement audit can both be true: they tested different things. Only two executive salaries are documented to a contract standard here: Superintendent Ebert&rsquo;s $385,000 plus bonus. City Manager Moore&rsquo;s salary was not located in the public record reviewed.</span><span data-es>Una revisión del Departamento de Educación de EE. UU. (31 de mar. de 2025) encontró que el gasto de ayuda por la pandemia (ESSER) de CCSD, en la muestra revisada, era permitido y cumplía las reglas, sin recomendaciones. CCSD había gastado el 98% de su asignación de cerca de $778M para el 13 de dic. de 2024. Una revisión federal limpia y una auditoría estatal crítica de compras pueden ser ciertas a la vez: revisaron cosas diferentes. Aquí solo dos salarios de ejecutivos están documentados con nivel de contrato: los $385,000 de la superintendente Ebert más un bono. El salario de la administradora municipal Moore no se localizó en el registro público revisado.</span></p></div>
+  </div>
+    </div>
   </div>
 </section>
 
@@ -2001,18 +1992,13 @@
 </section>
 
 <!-- ============================ ELECTIONS ============================ -->
-<section class="page" id="page-elections">
-  <h2><span data-en>The 2026 elections</span><span data-es>Las elecciones de 2026</span></h2>
+<section class="page" id="page-elections" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="elections"><span data-en>Elections</span><span data-es>Elecciones</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>The 2026 elections</span><span data-es>Las elecciones de 2026</span></h1>
   <p class="lede"><span data-en>Election-night numbers were unofficial. They became final after the canvass, the official count-and-check process, and state certification on November 24, 2026. <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">Every result below is a certified result.</a></span><span data-es>Las cifras de la noche electoral no eran oficiales. Se volvieron finales después del escrutinio, el proceso oficial de conteo y verificación, y la certificación estatal del 24 de noviembre de 2026. <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">Cada resultado de abajo es un resultado certificado.</a></span></p>
-  <nav class="section-index" aria-label="Section index: 2026 Elections" data-al-en="Section index: 2026 Elections" data-al-es="Índice de la sección: Elecciones de 2026">
-    <a href="#elections-certification"><span data-en>Certification Watch: what changes, and when</span><span data-es>Seguimiento de la certificación: qué cambia y cuándo</span></a>
-    <a href="#elections-results"><span data-en>Results at a glance (all certified)</span><span data-es>Resultados de un vistazo (todos certificados)</span></a>
-    <a href="#elections-governor"><span data-en>Governor: the shape of the win</span><span data-es>Gobernador: la forma de la victoria</span></a>
-    <a href="#elections-nlv"><span data-en>North Las Vegas, full picture</span><span data-es>North Las Vegas, el panorama completo</span></a>
-    <a href="#elections-las-vegas"><span data-en>Las Vegas, full picture</span><span data-es>Las Vegas, el panorama completo</span></a>
-    <a href="#elections-ballot-questions"><span data-en>The two ballot questions</span><span data-es>Las dos preguntas de la boleta</span></a>
-    <a href="#elections-what-next"><span data-en>What comes next electorally</span><span data-es>Qué sigue en lo electoral</span></a>
-  </nav>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">2</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>The 2026 elections in Nevada</span><span data-es>Las elecciones de 2026 en Nevada</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <figure class="page-banner"><img src="assets/elections-voting-hero.webp" alt="Conceptual editorial illustration of voting and a ballot box" data-alt-en="Conceptual editorial illustration of voting and a ballot box" data-alt-es="Ilustración editorial conceptual de la votación y una urna" loading="lazy" /><figcaption><span data-en>Elections: voting in Nevada. Conceptual illustration, not a photograph.</span><span data-es>Elecciones: la votación en Nevada. Ilustración conceptual, no una fotografía.</span></figcaption></figure>
   
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">the 2026 results are final.</a> The statewide canvass on <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">November 24, 2026</a> made every figure on this page a certified result. Democrats won the governorship (<a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">Ford 51.72%, Lombardo 43.89%</a>), all six statewide constitutional offices for the first time since 1962, all four U.S. House seats, and a 32-to-10 Assembly supermajority. The Senate stayed <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">13 to 8</a> Democratic, one seat short of two-thirds.</span><span data-es><strong>La respuesta corta:</strong> <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">los resultados de 2026 son definitivos.</a> El escrutinio estatal del <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">24 de noviembre de 2026</a> convirtió cada cifra de esta página en un resultado certificado. Los demócratas ganaron la gobernación (<a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">Ford 51.72%, Lombardo 43.89%</a>), los seis cargos constitucionales estatales por primera vez desde 1962, los cuatro escaños de la Cámara de Representantes de EE. UU. y una supermayoría de 32 a 10 en la Asamblea. El Senado se mantuvo demócrata por <a href="https://silverstateelection.nv.gov/" target="_blank" rel="noopener">13 a 8</a>, a un escaño de los dos tercios.</span></p></div>
@@ -2087,6 +2073,8 @@
       <p class="totop"><a href="#page-elections">↑ <span data-en>Back to top</span><span data-es>Volver arriba</span></a></p></div>
   </div>
   <p class="totop"><a href="#page-elections">↑ <span data-en>Back to top</span><span data-es>Volver arriba</span></a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ ARCHIVE ============================ -->
@@ -2256,17 +2244,13 @@
 </section>
 
 <!-- ============================ VOTING & BALLOT ============================ -->
-<section class="page" id="page-voting">
-  <h2><span data-en>Voting and the ballot</span><span data-es>Votación y la boleta</span></h2>
+<section class="page" id="page-voting" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="elections"><span data-en>Elections</span><span data-es>Elecciones</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>Voting and the ballot</span><span data-es>Votación y la boleta</span></h1>
   <p class="lede"><span data-en>How voting works in Nevada, who and what was on the November 3, 2026 ballot, and what each candidate said they would do, taken from official election sources and the public record.</span><span data-es>Cómo funciona la votación en Nevada, quién y qué estuvo en la boleta del 3 de noviembre de 2026, y qué dijo cada candidato que haría, tomado de fuentes electorales oficiales y del registro público.</span></p>
-  <nav class="section-index" aria-label="Section index: Voting and Ballot" data-al-en="Section index: Voting and Ballot" data-al-es="Índice de la sección: Votación y boleta">
-    <a href="#voting-dates"><span data-en>Dates that matter</span><span data-es>Fechas importantes</span></a>
-    <a href="#voting-basics"><span data-en>How to vote in Nevada: the basics</span><span data-es>Cómo votar en Nevada: lo básico</span></a>
-    <a href="#voting-ballot"><span data-en>Who was on the ballot: November 3, 2026 (certified results)</span><span data-es>Quién estuvo en la boleta: 3 de noviembre de 2026 (resultados certificados)</span></a>
-    <a href="#voting-measures"><span data-en>The two ballot measures, in plain English</span><span data-es>Las dos medidas de la boleta, en lenguaje claro</span></a>
-    <a href="#voting-compare"><span data-en>Compare the candidates, side by side</span><span data-es>Compare a los candidatos, lado a lado</span></a>
-    <a href="#voting-promises"><span data-en>What the candidates said they would do</span><span data-es>Qué dijeron los candidatos que harían</span></a>
-  </nav>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">6</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>Voting and the ballot in Nevada</span><span data-es>La votación y la boleta en Nevada</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
 
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> the November 3, 2026 election is over and its results are certified. This page has three parts: how voting works in Nevada, who was on the ballot and who won, and what each candidate said they would do. North Las Vegas winners took office on December 2, 2026; state and county winners take office on January 4, 2027.</span><span data-es><strong>La respuesta corta:</strong> la elección del 3 de noviembre de 2026 terminó y sus resultados están certificados. Esta página tiene tres partes: cómo funciona la votación en Nevada, quién estaba en la boleta y quién ganó, y qué dijo cada candidato que haría. Los ganadores de North Las Vegas asumieron el cargo el 2 de diciembre de 2026; los ganadores estatales y del condado asumirán el cargo el 4 de enero de 2027.</span></p></div>
   <div class="sec vband"><span data-en>Voting practicalities</span><span data-es>Información práctica para votar</span></div>
@@ -2404,18 +2388,18 @@
     <div class="card"><h4><span data-en>Everyone else on the ballot</span><span data-es>Todos los demás en la boleta</span></h4><p style="margin-bottom:0"><span data-en>For the other winners (Jauregui, Cannizzaro, Aguilar, Mathis-Coleman, MacDougall, the congressional delegation, commissioners Segerblom and Gibson, Mayor Romero, and the CCSD trustees), the report documents their offices, records, and results, but individual campaign-platform documents were not located for most of them, so their platforms are classified</span><span data-es>Para los demás ganadores (Jauregui, Cannizzaro, Aguilar, Mathis-Coleman, MacDougall, la delegación del Congreso, los comisionados Segerblom y Gibson, la alcaldesa Romero y los miembros de la junta de CCSD), el informe documenta sus cargos, registros y resultados, pero no se localizaron documentos individuales de plataforma de campaña para la mayoría de ellos, así que sus plataformas se clasifican como</span> <span class="chip u"><span data-en>Unable to Verify</span><span data-es>No se pudo verificar</span></span><span data-en> rather than summarized from memory. Their documented records are on the Report Cards page, and the Henderson mayoral money gap (Romero raised $1,052,600 in total since Jan. 2025 against Chadwick&rsquo;s roughly $29,730 in Q3 alone) is on the Campaign Money page.</span><span data-es> en lugar de resumirse de memoria. Sus registros documentados están en la página de Fichas de evaluación, y la brecha de dinero de la alcaldía de Henderson (Romero recaudó $1,052,600 en total desde ene. de 2025 frente a los cerca de $29,730 de Chadwick solo en Q3) está en la página de Dinero de campaña.</span></p></div>
   </div>
   <p class="totop"><a href="#page-voting">↑ <span data-en>Back to top</span><span data-es>Volver arriba</span></a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ GLOSSARY & SOURCES ============================ -->
-<section class="page" id="page-glossary">
-  <h2><span data-en>Glossary and sources</span><span data-es>Glosario y fuentes</span></h2>
+<section class="page" id="page-glossary" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="ournevada"><span data-en>Our Nevada</span><span data-es>Nuestra Nevada</span></a> <span aria-hidden="true">/</span> <span data-en>Reference</span><span data-es>Referencia</span></nav>
+  <h1 class="page-title"><span data-en>Glossary and sources</span><span data-es>Glosario y fuentes</span></h1>
   <p class="lede"><span data-en>Plain-English definitions for every term this site uses, plus how this reporting is done and where to check it yourself.</span><span data-es>Definiciones en lenguaje claro de cada término que usa este sitio, además de cómo se hace este trabajo de reporteo y dónde puede revisarlo usted mismo.</span></p>
-  <nav class="section-index" aria-label="Section index: Glossary and Sources" data-al-en="Section index: Glossary and Sources" data-al-es="Índice de la sección: Glosario y fuentes">
-    <a href="#glossary-labels"><span data-en>Evidence labels</span><span data-es>Etiquetas de evidencia</span></a>
-    <a href="#glossary-reporting"><span data-en>How we report</span><span data-es>Cómo reportamos</span></a>
-    <a href="#glossary-sources"><span data-en>Primary sources</span><span data-es>Fuentes primarias</span></a>
-    <a href="#glossary-terms"><span data-en>Glossary</span><span data-es>Glosario</span></a>
-  </nav>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reference</span><span data-es>Referencia</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">4</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>Terms, evidence labels, and sources for the whole site</span><span data-es>Términos, etiquetas de evidencia y fuentes de todo el sitio</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
 
   <h3 class="sec" id="glossary-labels"><span data-en>How to read the evidence labels</span><span data-es>Cómo leer las etiquetas de evidencia</span></h3>
   <div class="card">
@@ -2518,19 +2502,19 @@
     <div class="card"><dt><span data-en>Voidable contract</span><span data-es>Contrato anulable</span></dt><dd><span data-en>A contract a court or agency can declare invalid because of how it was made: not automatically void, and not the same as a finding that the work was worthless.</span><span data-es>Un contrato que un tribunal o una agencia puede declarar inválido por la forma en que se hizo: no es automáticamente nulo, y no es lo mismo que una conclusión de que el trabajo no tuvo valor.</span></dd></div>
   </dl>
   <p class="totop"><a href="#page-glossary">↑ <span data-en>Back to top</span><span data-es>Volver arriba</span></a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ MEETINGS ============================ -->
-<section class="page" id="page-meetings">
-  <h2><span data-en>Meetings and decisions</span><span data-es>Reuniones y decisiones</span></h2>
+<section class="page" id="page-meetings" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="government"><span data-en>Government</span><span data-es>Gobierno</span></a> <span aria-hidden="true">/</span> <span data-en>Tracker</span><span data-es>Seguimiento</span></nav>
+  <h1 class="page-title"><span data-en>Meetings and decisions</span><span data-es>Reuniones y decisiones</span></h1>
   <p class="lede"><span data-en>Local politics is mostly decided in public meetings, one agenda at a time. This page logs the important decisions already made, tells you where each body meets and where its agendas live, and names the decisions to watch for next.</span><span data-es>La política local se decide en su mayoría en reuniones públicas, una agenda a la vez. Esta página registra las decisiones importantes ya tomadas, le dice dónde se reúne cada órgano y dónde están sus agendas, y nombra las decisiones que hay que vigilar después.</span></p>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Tracker</span><span data-es>Seguimiento</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">3</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>Public meetings and the decisions made in them</span><span data-es>Las reuniones públicas y las decisiones que se toman en ellas</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <div class="card"><p style="margin:0"><span data-en><strong>The short answer:</strong> local politics is mostly decided in public meetings, one agenda at a time. This page logs the important decisions already made by the bodies that govern daily life locally, tells you where each body meets and where its agendas live, and names the decisions to watch for next, starting with the new mayor's first meetings.</span><span data-es><strong>La respuesta corta:</strong> la política local se decide en su mayoría en reuniones públicas, una agenda a la vez. Esta página registra las decisiones importantes ya tomadas por los organismos que gobiernan la vida diaria a nivel local, le dice dónde se reúne cada organismo y dónde están sus agendas, y nombra las decisiones que hay que vigilar a continuación, empezando con las primeras reuniones de la nueva alcaldesa.</span></p></div>
-  <nav class="section-index" aria-label="Section index: Meetings and Decisions" data-al-en="Section index: Meetings and Decisions" data-al-es="Índice de la sección: Reuniones y decisiones">
-    <a href="#meetings-take-part"><span data-en>How to take part:</span><span data-es>Cómo participar:</span></a>
-    <a href="#meetings-where"><span data-en>Where each body meets, and where its agendas live</span><span data-es>Dónde se reúne cada órgano y dónde están sus agendas</span></a>
-    <a href="#meetings-log"><span data-en>Decisions already made: the log</span><span data-es>Decisiones ya tomadas: el registro</span></a>
-    <a href="#meetings-watch"><span data-en>Decisions to watch for next</span><span data-es>Decisiones que hay que vigilar después</span></a>
-  </nav>
 
   <details class="tour expl" id="meetings-take-part"><summary><span data-en><strong>How to take part:</strong></span><span data-es><strong>Cómo participar:</strong></span></summary><span data-en> Every meeting below is open to the public, and each body posts its agenda a few days ahead: the agenda is the menu of decisions about to be made. Residents can usually speak during the public comment period, in person or in writing, and comments become part of the official record. You do not need to be an expert: saying which item affects your street, and asking what it costs and who decided, is exactly what the period is for. Check the agenda links in the cards below a few days before each meeting for the current agenda.</span><span data-es> Todas las reuniones de abajo están abiertas al público, y cada órgano publica su agenda unos días antes: la agenda es el menú de decisiones que están por tomarse. Los residentes por lo general pueden hablar durante el período de comentarios públicos, en persona o por escrito, y los comentarios pasan a formar parte del registro oficial. No necesita ser un experto: decir qué punto afecta su calle, y preguntar cuánto cuesta y quién lo decidió, es exactamente para lo que sirve ese período. Revise los enlaces de agendas en las fichas de abajo unos días antes de cada reunión para ver la agenda actual.</span></details>
 
@@ -2572,6 +2556,8 @@
     <div class="card"><h4><span data-en>The new mayor&rsquo;s first meetings</span><span data-es>Las primeras reuniones de la nueva alcaldesa</span></h4><p style="margin-bottom:0"><span data-en>The new council&rsquo;s first meeting was December 2, 2026, the day its members were sworn in, and no audit item was on that agenda. The item to ask about on the record at the December and January meetings is the promised city audit: its engagement letter, scope, and budget, including whether it covers the Juden contract. Her 30-day window closes January 1, 2027. The city has no established internal audit department on the account in the report, so the audit would need a council vote, outside help, or new staff.</span><span data-es>La primera reunión del nuevo concejo fue el 2 de diciembre de 2026, el día en que sus miembros prestaron juramento, y ningún punto de auditoría estaba en esa agenda. El punto que hay que preguntar en el registro en las reuniones de diciembre y enero es la auditoría de la ciudad prometida: su carta de encargo, su alcance y su presupuesto, incluido si cubre el contrato de Juden. Su plazo de 30 días vence el 1 de enero de 2027. La ciudad no tiene un departamento de auditoría interna establecido según el relato del informe, así que la auditoría necesitaría un voto del concejo, ayuda externa o personal nuevo.</span></p></div>
     <div class="card"><h4><span data-en>Certification day: done</span><span data-es>Día de la certificación: hecho</span></h4><p style="margin-bottom:0"><span data-en>Tuesday, November 24, 2026: the statewide canvass made the 2026 results official, and North Las Vegas certified its own municipal results on November 13, 2026. The full checklist is on the 2026 Elections page.</span><span data-es>Martes 24 de noviembre de 2026: el escrutinio estatal hizo oficiales los resultados de 2026, y North Las Vegas certificó sus propios resultados municipales el 13 de noviembre de 2026. La lista completa de verificación está en la página de Elecciones de 2026.</span> <button class="goto" data-goto="elections"><span data-en>Open the Certification Watch</span><span data-es>Abrir el seguimiento de la certificación</span></button></p></div>
   </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ PROMISES ============================ -->
@@ -2590,12 +2576,6 @@
   </div>
   <p class="note" id="promiseCount" aria-live="polite"></p>
   </div>
-  <nav class="section-index" aria-label="Section index: Promise Tracker" data-al-en="Section index: Promise Tracker" data-al-es="Índice de la sección: Seguimiento de promesas">
-    <a href="#promises-plain"><span data-en>In plain English</span><span data-es>En lenguaje claro</span></a>
-    <a href="#promiseSummary"><span data-en>Filters</span><span data-es>Filtros</span></a>
-    <a href="#promises-find"><span data-en>Find a promise</span><span data-es>Buscar una promesa</span></a>
-    <a href="#promiseGrid"><span data-en>The promises</span><span data-es>Las promesas</span></a>
-  </nav>
   
 
     <div class="vstrip" id="promiseStrip" role="group" aria-label="Promise verdicts" data-al-en="Promise verdicts" data-al-es="Veredictos de las promesas">
@@ -2705,19 +2685,13 @@
 </section>
 
 <!-- ============================ ISSUES ============================ -->
-<section class="page" id="page-issues">
-  <h2><span data-en>Issues: the big problems, one at a time</span><span data-es>Asuntos: los problemas grandes, uno por uno</span></h2>
+<section class="page" id="page-issues" data-toc>
+  <nav class="crumb" aria-label="Breadcrumb" data-al-en="Breadcrumb" data-al-es="Ruta de navegación"><a href="#" data-cat-link="policy"><span data-en>Policy</span><span data-es>Políticas</span></a> <span aria-hidden="true">/</span> <span data-en>Reporting</span><span data-es>Reportajes</span></nav>
+  <h1 class="page-title"><span data-en>Issues: the big problems, one at a time</span><span data-es>Asuntos: los problemas grandes, uno por uno</span></h1>
   <p class="lede"><span data-en>Residents think in problems, not org charts. Each issue below is laid out the same way: who actually controls it, what it costs, how it got here, and the next date when something will be decided or come due.</span><span data-es>Los residentes piensan en problemas, no en organigramas. Cada asunto de abajo se presenta de la misma manera: quién lo controla en realidad, cuánto cuesta, cómo se llegó aquí y la fecha siguiente en que algo se decidirá o vencerá.</span></p>
-  <nav class="section-index" aria-label="Section index: Issues" data-al-en="Section index: Issues" data-al-es="Índice de la sección: Temas">
-    <a href="#issue-windsor"><span data-en>Windsor Park</span><span data-es>Windsor Park</span></a>
-    <a href="#issue-school-funding"><span data-en>The school funding cliff</span><span data-es>El precipicio del financiamiento escolar</span></a>
-    <a href="#issue-water"><span data-en>Colorado River water</span><span data-es>Agua del río Colorado</span></a>
-    <a href="#issue-apex"><span data-en>Apex and Garnet Valley</span><span data-es>Apex y Garnet Valley</span></a>
-    <a href="#issue-badlands"><span data-en>Badlands</span><span data-es>Badlands</span></a>
-    <a href="#issue-homelessness"><span data-en>Homelessness and housing costs</span><span data-es>Personas sin hogar y costos de la vivienda</span></a>
-    <a href="#issue-lv-homelessness"><span data-en>City-run homelessness services (Las Vegas)</span><span data-es>Servicios municipales para personas sin hogar (Las Vegas)</span></a>
-    <a href="#issue-lv-public-safety"><span data-en>Public safety split (Las Vegas)</span><span data-es>División de la seguridad pública (Las Vegas)</span></a>
-  </nav>
+  <p class="meta-line"><span><b><span data-en>Coverage type</span><span data-es>Tipo de cobertura</span></b>: <span data-en>Reporting</span><span data-es>Reportajes</span></span> <span><b><span data-en>Sections</span><span data-es>Secciones</span></b>: <span class="toc-count-num">8</span></span> <span><b><span data-en>Scope</span><span data-es>Alcance</span></b>: <span data-en>The big issues facing Southern Nevada</span><span data-es>Los grandes temas que enfrenta el sur de Nevada</span></span></p>
+  <div class="toc-layout">
+    <div class="toc-main">
   <figure class="page-banner"><picture><source media="(max-width:760px)" srcset="assets/desert-water-alternate-hero-800.webp" /><img src="assets/desert-water-alternate-hero.webp" alt="Conceptual editorial illustration of desert landscape, Joshua trees, and water" data-alt-en="Conceptual editorial illustration of desert landscape, Joshua trees, and water" data-alt-es="Ilustración editorial conceptual de un paisaje desértico, árboles de Josué y agua" loading="lazy" /></picture><figcaption><span data-en>Environment and water: Nevada desert and reservoir. Conceptual illustration, not a photograph.</span><span data-es>Medio ambiente y agua: el desierto de Nevada y un embalse. Ilustración conceptual, no una fotografía.</span></figcaption></figure>
   <div class="grid c2" style="margin-bottom:20px">
     <div class="card" style="grid-column:1/-1"><div class="qrow"><span class="qnum">5</span><div><h3 style="margin:0 0 4px"><span data-en>Did any of it work?</span><span data-es>¿Funcionó algo de esto?</span></h3><p style="margin:0"><span data-en>Mixed, and measurably worse in three places: the school district lost more than 10,400 students in one year; Southern Nevada homelessness rose 12% to 8,859 people despite $252 million in county commitments; and a new federal Colorado River framework could, in a severe shortage, cut up to 213,556 acre-feet of Nevada&rsquo;s 300,000 acre-foot water allocation. Nevada sued over it on August 24, 2026, and the case was pending.</span><span data-es>Resultados mixtos, y mediblemente peores en tres lugares: el distrito escolar perdió más de 10,400 estudiantes en un año; las personas sin hogar en el sur de Nevada subieron un 12% hasta 8,859 personas a pesar de $252 millones en compromisos del condado; y un nuevo marco federal del río Colorado podría, en una escasez severa, recortar hasta 213,556 acres-pie de la asignación de agua de Nevada de 300,000 acres-pie. Nevada presentó una demanda por esto el 24 de agosto de 2026, y el caso estaba en curso.</span></p></div></div></div>
@@ -2818,6 +2792,8 @@
     <div class="stat"><div class="num"><span data-en>City property, parks, facilities</span><span data-es>Propiedad, parques e instalaciones de la ciudad</span></div><div class="lbl"><span data-en>The beat of the Deputy City Marshals, the city&rsquo;s own officers in its Department of Public Safety.</span><span data-es>La zona de trabajo de los alguaciles municipales adjuntos (Deputy City Marshals), los oficiales propios de la ciudad en su Department of Public Safety.</span></div></div>
   </div>
   <div class="card"><p style="margin:0"><span data-en>North Las Vegas has its own police department, so this split is a Las Vegas question. When a Las Vegas resident asks who answers a call, the answer depends on the call: police response is Metro, a joint city-county department the city helps fund; fire and medical response inside the city is Las Vegas Fire &amp; Rescue, the city&rsquo;s own department; and city property, parks, and facilities are covered by the city&rsquo;s own Deputy City Marshals. </span><span data-es>North Las Vegas tiene su propio departamento de policía, así que esta división es una cuestión de Las Vegas. Cuando un residente de Las Vegas pregunta quién responde a una llamada, la respuesta depende de la llamada: la respuesta policial es de Metro, un departamento conjunto de la ciudad y el condado que la ciudad ayuda a financiar; la respuesta de bomberos y médica dentro de la ciudad es de Las Vegas Fire &amp; Rescue, el departamento propio de la ciudad; y la propiedad, los parques y las instalaciones de la ciudad los cubren los propios alguaciles municipales adjuntos de la ciudad. </span><span class="chip v"><span data-en>Verified</span><span data-es>Verificado</span></span></p></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ BUDGET EXPLORER ============================ -->
@@ -4202,33 +4178,6 @@
   if(initial === 'es' || initial === 'en') apply(initial, false);
   else if(document.documentElement.classList.contains('lang-es')) apply('es', false);
   else apply('en', false);
-})();
-</script>
-<script>
-(function(){
-  var views=['page-voting','page-glossary','page-elections','page-promises','page-issues'];
-  var pairs=[];
-  views.forEach(function(v){
-    var sec=document.getElementById(v); if(!sec) return;
-    var nav=sec.querySelector('.section-index'); if(!nav) return;
-    nav.querySelectorAll('a[href^="#"]').forEach(function(a){
-      var t=document.getElementById(a.getAttribute('href').slice(1));
-      if(t) pairs.push({link:a,target:t,nav:nav});
-    });
-  });
-  if(!pairs.length || !('IntersectionObserver' in window)) return;
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting) return;
-      pairs.forEach(function(p){
-        if(p.target===en.target){
-          p.nav.querySelectorAll('a.on').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-current');});
-          p.link.classList.add('on'); p.link.setAttribute('aria-current','true');
-        }
-      });
-    });
-  },{rootMargin:'-120px 0px -55% 0px'});
-  pairs.forEach(function(p){io.observe(p.target);});
 })();
 </script>
 <script>

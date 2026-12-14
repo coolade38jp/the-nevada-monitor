@@ -41,7 +41,7 @@
     --nevada-cream:#F7F5EF; --surface:#ffffff; --surface2:#edeae0; --charcoal:#2B2B2B; --ink2:#4c5866;
     --line:#948a6e; --nevada-navy:#0B2D5B; --navy2:#071f3f; --gold:#755b11; --desert-gold:#C9A961; --goldbg:#f4ecd7;
     --red:#9c2b2e; --redbg:#f7e3e1; --green:#1e6b3a; --greenbg:#e0efe3; --blue:#1d5fa8; --bluebg:#e1ebf7;
-    --amber:#8a5a00; --amberbg:#f7ecd2; --gray:#5c6572; --graybg:#e8e8e6;
+    --amber:#8a5a00; --amberbg:#f7ecd2; --gray:#5c6572; --graybg:#e8e8e6; --stone-text:#6C7077;
     --shadow:0 1px 3px rgba(20,30,50,.08),0 4px 14px rgba(20,30,50,.06);
     --slate-blue:#4B6B8A; --ink-navy:#091E2D; --border-color:#D8D4CA;
     --font-heading:"Playfair Display",Georgia,serif; --font-body:"Source Sans 3",Arial,sans-serif;
@@ -62,7 +62,7 @@
     .masthead .kicker{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
   .masthead h1{font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.12;margin:0 0 10px;font-weight:800}
   .masthead p{margin:0;max-width:820px;color:var(--ink2);font-size:.98rem}
-  .masthead .meta{margin-top:12px;font-size:.82rem;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+  .masthead .meta{margin-top:12px;font-size:.82rem;color:var(--stone-text);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
 
   .alertbar{background:var(--redbg);border-bottom:3px solid var(--red);color:var(--charcoal);padding:10px 0;font-size:.9rem}
   .alertbar strong{color:var(--red)}
@@ -120,7 +120,7 @@
   .case-col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
   .case-col .card{scroll-margin-top:84px}
   .case-col h3{font-family:inherit;font-size:1rem;margin:16px 0 6px}
-  .case-ptr{display:block;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:6px}
+  .case-ptr{display:block;font-size:13px;line-height:1.45;color:var(--stone-text);margin-top:6px}
 
   /* Compact section index: one quiet in-flow row of anchor links under a view's lede */
   .section-index{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
@@ -130,7 +130,7 @@
 
   .stat{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--nevada-navy);border-radius:12px;padding:14px var(--space-md);box-shadow:var(--shadow)}
   .stat .num{font-family:"Playfair Display",Georgia,serif;font-size:1.85rem;font-weight:800;line-height:1.05}
-  .stat .lbl{font-size:.85rem;color:var(--ink2);margin-top:4px}
+  .stat .lbl{font-size:.85rem;color:var(--stone-text);margin-top:4px}
 
   .chip{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:middle;white-space:nowrap}
   .chip.v{background:var(--greenbg);color:var(--green)}
@@ -172,9 +172,9 @@
 
   ul.tight{margin:6px 0;padding-left:20px}
   ul.tight li{margin:4px 0}
-  .src{font-size:.82rem;color:var(--ink2)}
+  .src{font-size:.82rem;color:var(--stone-text)}
   .src a{word-break:break-word}
-  .note{font-size:.88rem;color:var(--ink2);font-style:italic}
+  .note{font-size:.88rem;color:var(--stone-text);font-style:italic}
 
   /* People */
   .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--space-md)}
@@ -183,7 +183,7 @@
     .person{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start}
   .person img{width:74px;height:92px;object-fit:cover;object-position:top;border-radius:8px;flex:none;background:var(--surface2)}
   .person h4{margin:0 0 2px;font-size:1.02rem;font-family:"Playfair Display",Georgia,serif}
-  .person .office{font-size:.84rem;color:var(--ink2);margin:0 0 6px}
+  .person .office{font-size:.84rem;color:var(--stone-text);margin:0 0 6px}
   .person p{font-size:.88rem;margin:4px 0}
   details{margin-top:8px}
   summary{cursor:pointer;font-weight:600;font-size:.88rem;color:var(--nevada-navy);padding:4px 0}
@@ -214,7 +214,7 @@
   .promise-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
   .status-label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
   .promise-status .chip{border:1px solid var(--desert-gold)}
-  .evidence-label{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+  .evidence-label{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--stone-text)}
   #promiseGrid p:not(.promise-status) .chip.v,#promiseGrid p:not(.promise-status) .chip.c,#promiseGrid p:not(.promise-status) .chip.r,#promiseGrid p:not(.promise-status) .chip.a,#promiseGrid p:not(.promise-status) .chip.u{box-shadow:inset 0 0 0 1px currentColor}
   @media print{
     .people-search,.laws-search,.promise-search,.filter-summary,.filter-editor{display:none !important}
@@ -482,7 +482,7 @@
   .masthead-inner{min-height:120px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-xl);padding-top:14px;padding-bottom:14px}
   .brand{flex:0 1 460px;min-width:0}
   .brand img{width:100%;height:auto;display:block}
-  .mast-meta{flex:0 1 430px;text-align:right;font-size:.86rem;color:var(--ink2);line-height:1.5}
+  .mast-meta{flex:0 1 430px;text-align:right;font-size:.86rem;color:var(--stone-text);line-height:1.5}
   .mast-meta b{color:var(--ink-navy)}
     .mast-sub{border-top:1px solid var(--border-color);padding:10px 0 12px}
   .mast-sub p{margin:0;max-width:980px;color:var(--ink2);font-size:.95rem}
@@ -522,7 +522,7 @@
   /* Page banner figures */
   .page-banner{margin:0 0 18px}
   .page-banner img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--radius-md);display:block}
-  .page-banner figcaption{font-size:.8rem;color:var(--ink2);margin-top:6px}
+  .page-banner figcaption{font-size:.8rem;color:var(--stone-text);margin-top:6px}
   /* Footer per spec Sec.14: dark navy */
   footer{background:var(--ink-navy);color:#dbe4f0;border-top:4px solid var(--desert-gold);margin-top:8px}
   footer strong,footer .serif{color:#fff}
@@ -737,7 +737,7 @@
   .vstrip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--space-md)}
   .vstrip-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:8px 14px;font:inherit;text-align:left;display:flex;flex-direction:column;min-height:2.75rem}
   .vstrip-num{font-family:"Playfair Display",Georgia,serif;font-size:1.35rem;font-weight:800;line-height:1.1;color:var(--nevada-navy)}
-  .vstrip-label{font-size:.8rem;font-weight:600;color:var(--ink2)}
+  .vstrip-label{font-size:.8rem;font-weight:600;color:var(--stone-text)}
   #promiseGrid{display:flex;flex-direction:column}
   #promiseGrid .promise{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:18px 2px}
   #promiseGrid .promise h3{margin:0 0 6px;font-size:1.02rem;font-family:"Playfair Display",Georgia,serif}
@@ -753,7 +753,7 @@
   .article-card img { aspect-ratio:3/2 }
   @media (max-width:1100px) { .secondary-story h3, .article-card h3 { font-size:17px } }
   .page-banner figcaption { font-size:13px; line-height:1.45; margin-top:8px }
-  .capnote { font-size:13px; font-style:normal; line-height:1.45; color:var(--ink2) }
+  .capnote { font-size:13px; font-style:normal; line-height:1.45; color:var(--stone-text) }
   @media (max-width:400px) { .case-index { grid-template-columns:1fr } }
 
   /* ============ V5 Phase 5: NM-21 Voting date cards join the standard card pattern; NM-20 glossary definitions in standard body treatment ============ */
@@ -796,16 +796,16 @@
   #page-investigations .card{break-inside:avoid}
   #page-investigations .case-col h3{break-after:avoid}
   }
-  /* ============ V5 Phase 6 (part 3): Proposal 7 jump bars (phone widths, five longest views) ============ */
+  /* ============ V5 Phase 6 (part 3): Proposal 7 jump bars (phone widths, five longest views; set re-derived Dec 13, 2026 evening design package R1: Voting, Promise Tracker, Glossary, Elections, Issues) ============ */
   .totop{display:none}
   @media (max-width:700px){
-  #page-voting .section-index,#page-glossary .section-index,#page-elections .section-index,#page-session .section-index,#page-investigations .section-index{position:sticky;top:59px;z-index:60;background:var(--nevada-navy);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:6px 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  #page-voting .section-index::-webkit-scrollbar,#page-glossary .section-index::-webkit-scrollbar,#page-elections .section-index::-webkit-scrollbar,#page-session .section-index::-webkit-scrollbar,#page-investigations .section-index::-webkit-scrollbar{display:none}
-  #page-voting .section-index a,#page-glossary .section-index a,#page-elections .section-index a,#page-session .section-index a,#page-investigations .section-index a{color:#fff;background:transparent;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;text-decoration:none}
-  #page-voting .section-index a.on,#page-glossary .section-index a.on,#page-elections .section-index a.on,#page-session .section-index a.on,#page-investigations .section-index a.on{background:#C9A961;color:#0B2D5B;font-weight:700}
-  #page-voting [id],#page-glossary [id],#page-elections [id],#page-session [id],#page-investigations [id]{scroll-margin-top:125px}
-  #page-voting .totop,#page-glossary .totop,#page-elections .totop,#page-session .totop,#page-investigations .totop{display:block;text-align:right;font-size:.85rem;margin:16px 0 0}
-  #page-voting,#page-glossary,#page-elections,#page-session,#page-investigations{scroll-margin-top:59px}
+  #page-voting .section-index,#page-glossary .section-index,#page-elections .section-index,#page-promises .section-index,#page-issues .section-index{position:sticky;top:59px;z-index:60;background:var(--nevada-navy);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:6px 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #page-voting .section-index::-webkit-scrollbar,#page-glossary .section-index::-webkit-scrollbar,#page-elections .section-index::-webkit-scrollbar,#page-promises .section-index::-webkit-scrollbar,#page-issues .section-index::-webkit-scrollbar{display:none}
+  #page-voting .section-index a,#page-glossary .section-index a,#page-elections .section-index a,#page-promises .section-index a,#page-issues .section-index a{color:#fff;background:transparent;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;text-decoration:none}
+  #page-voting .section-index a.on,#page-glossary .section-index a.on,#page-elections .section-index a.on,#page-promises .section-index a.on,#page-issues .section-index a.on{background:#C9A961;color:#0B2D5B;font-weight:700}
+  #page-voting [id],#page-glossary [id],#page-elections [id],#page-promises [id],#page-issues [id]{scroll-margin-top:125px}
+  #page-voting .totop,#page-glossary .totop,#page-elections .totop,#page-promises .totop,#page-issues .totop{display:block;text-align:right;font-size:.85rem;margin:16px 0 0}
+  #page-voting,#page-glossary,#page-elections,#page-promises,#page-issues{scroll-margin-top:59px}
   }
   /* V6-B: Voting compartment bands */
   .vband{font-family:var(--font-heading);font-weight:700}
@@ -844,6 +844,27 @@
   .promise-toolbar .promise-search{margin-bottom:10px}
   .promise-toolbar .filter-summary{margin-bottom:0}
   .promise-toolbar #promiseCount{margin-top:10px}
+  /* ============ Design package (Dec 13, 2026 evening audit): R2 text-role
+     gray token, R4 verdict strip swipe row, R9 back-to-top hit area ============ */
+  /* R2: --stone-text (#6C7077, defined in :root) carries the caption and meta
+     text roles at 4.56:1 on Nevada Cream and 4.97:1 on white, replacing Stone
+     Gray #8A8F98 in the text role (2.98:1 on cream, 3.25:1 on white).
+     Decorative and large-text uses are unchanged. */
+  /* R4: Promise Tracker verdict strip as a single horizontally swipeable row
+     at phone widths (the category navigation pattern); desktop unchanged.
+     Tiles remain static summary blocks. */
+  @media (max-width:700px){
+    #promiseStrip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    #promiseStrip::-webkit-scrollbar{display:none}
+    #promiseStrip .vstrip-item{flex:0 0 auto}
+    #promiseStrip .vstrip-label{white-space:nowrap}
+  }
+  /* R9: back-to-top links get a 44px effective hit area via the same
+     invisible-extension technique as the linked chips in Design Phase 2
+     (the links measure about 19px tall; the extension adds 13px above and
+     below for 45px). Visible appearance, text, and layout flow unchanged. */
+  .totop a{position:relative}
+  .totop a::before{content:"";position:absolute;left:-6px;right:-6px;top:-13px;bottom:-13px}
   </style>
 </head>
 <body>
@@ -1201,6 +1222,7 @@
     <a href="#nlv-mayor-record"><span data-en>Mayor Goynes-Brown: the record (term ended December 2, 2026)</span><span data-es>Alcaldesa Goynes-Brown: su historial (el mandato terminó el 2 de diciembre de 2026)</span></a>
     <a href="#nlv-council-2026"><span data-en>What the council did in 2026</span><span data-es>Lo que hizo el concejo en 2026</span></a>
     <a href="#nlv-water-services"><span data-en>Your water bill and city services</span><span data-es>Su factura de agua y los servicios de la ciudad</span></a>
+    <a href="#nlv-resident-actions"><span data-en>What a North Las Vegas resident can do</span><span data-es>Qué puede hacer un residente de North Las Vegas</span></a>
   </nav>
   <figure class="page-banner"><img src="../assets/public-meeting-hero.webp" alt="Conceptual editorial illustration of a public city government meeting" data-alt-en="Conceptual editorial illustration of a public city government meeting" data-alt-es="Ilustración editorial conceptual de una reunión pública del gobierno municipal" loading="lazy" /><figcaption><span data-en>Local government: a public meeting. Conceptual illustration, not a photograph of a specific meeting.</span><span data-es>Gobierno local: una reunión pública. Ilustración conceptual, no una fotografía de una reunión específica.</span></figcaption></figure>
 
@@ -1246,7 +1268,7 @@
     <div class="card"><h4><span data-en>Utilities</span><span data-es>Servicios públicos</span> <span class="chip r"><span data-en>Reported</span><span data-es>Reportado</span></span></h4><p><span data-en>The Utilities Department&rsquo;s FY 2025-26 approved budget was $215.6 million, up 8.3% year over year, with $103.2 million in capital projects. A 3% water-rate increase took effect in October 2025. The city added about 2,300 water accounts between April 2024 and April 2025.</span><span data-es>El presupuesto aprobado del Departamento de Servicios Públicos para el año fiscal 2025-26 fue de $215.6 millones, un aumento del 8.3% frente al año anterior, con $103.2 millones en proyectos de capital. Un aumento del 3% en la tarifa del agua entró en vigor en octubre de 2025. La ciudad sumó unas 2,300 cuentas de agua entre abril de 2024 y abril de 2025.</span></p></div>
     <div class="card"><h4><span data-en>What could not be documented</span><span data-es>Lo que no se pudo documentar</span> <span class="chip u"><span data-en>Unable to Verify</span><span data-es>No se pudo verificar</span></span></h4><p><span data-en>No city property-tax rate change for FY 2026-27, and no department-level police and fire funding lines, could be verified from the sources located. Both require the filed NLV Final Budget FY 2026-27 (<a href="https://tax.nv.gov/local-government-finance/" target="_blank" rel="noopener">Nevada Department of Taxation local-government filings</a>). This is a gap in the record, not a finding.</span><span data-es>Ningún cambio en la tasa del impuesto predial de la ciudad para el año fiscal 2026-27, y ninguna partida de financiamiento policial y de bomberos por departamento, se pudo verificar con las fuentes localizadas. Ambos datos requieren el Presupuesto Final de NLV del año fiscal 2026-27 ya presentado (<a href="https://tax.nv.gov/local-government-finance/" target="_blank" rel="noopener">registros de gobiernos locales del Nevada Department of Taxation</a>). Esto es un vacío en el registro, no una conclusión.</span></p></div>
   </div>
-  <div class="card" style="margin-top:14px"><h4><span data-en>What a North Las Vegas resident can do</span><span data-es>Qué puede hacer un residente de North Las Vegas</span></h4><ol style="margin:0;padding-left:20px">
+  <div class="card" id="nlv-resident-actions" style="margin-top:14px"><h4><span data-en>What a North Las Vegas resident can do</span><span data-es>Qué puede hacer un residente de North Las Vegas</span></h4><ol style="margin:0;padding-left:20px">
     <li><span data-en>Attend or comment at the NLV Council meetings of December 2026 and January 2027 and ask for the audit&rsquo;s engagement letter and scope on the record: the mayor&rsquo;s 30-day window closes January 1, 2027. Council meets at <a href="https://www.cityofnorthlasvegas.com/" target="_blank" rel="noopener">City Hall, 2250 Las Vegas Blvd. N.</a>; agendas and minutes are posted through the city&rsquo;s PrimeGov portal.</span><span data-es>Asista o comente en las reuniones del Concejo de NLV de diciembre de 2026 y enero de 2027 y pida la carta de contratación y el alcance de la auditoría en el registro: el plazo de 30 días de la alcaldesa cierra el 1 de enero de 2027. El concejo se reúne en <a href="https://www.cityofnorthlasvegas.com/" target="_blank" rel="noopener">el City Hall, 2250 Las Vegas Blvd. N.</a>; las agendas y las actas se publican en el portal PrimeGov de la ciudad.</span></li>
     <li><span data-en>Track the CCSD corrective-action plans and the January 2027 board meetings: school-level effects land there first. <a href="https://ccsd.community.diligentoneplatform.com/portal/members.aspx?id=42" target="_blank" rel="noopener">The board meets at 2832 E. Flamingo Rd</a>.</span><span data-es>Siga los planes de acción correctiva de CCSD y las reuniones de la junta de enero de 2027: los efectos a nivel de escuela llegan allí primero. <a href="https://ccsd.community.diligentoneplatform.com/portal/members.aspx?id=42" target="_blank" rel="noopener">La junta se reúne en 2832 E. Flamingo Rd</a>.</span></li>
     <li><span data-en>Know that the fuel-tax decision is already made: the Commission continued indexing through 2036 on November 18, 2025, so no county vote on it is pending. <a href="https://www.clarkcountynv.gov/" target="_blank" rel="noopener">The commission meets at 500 S. Grand Central Pkwy.; agendas are at clarkcountynv.gov</a>.</span><span data-es>Sepa que la decisión sobre el impuesto al combustible ya está tomada: la Comisión continuó la indexación hasta 2036 el 18 de noviembre de 2025, así que no hay ningún voto del condado pendiente sobre esto. <a href="https://www.clarkcountynv.gov/" target="_blank" rel="noopener">La comisión se reúne en 500 S. Grand Central Pkwy.; las agendas están en clarkcountynv.gov</a>.</span></li>
@@ -4067,7 +4089,7 @@
 </script>
 <script>
 (function(){
-  var views=['page-voting','page-glossary','page-elections','page-session','page-investigations'];
+  var views=['page-voting','page-glossary','page-elections','page-promises','page-issues'];
   var pairs=[];
   views.forEach(function(v){
     var sec=document.getElementById(v); if(!sec) return;
